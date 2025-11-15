@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Dashboard - Mira-Bhayandar Heritage</title>
+    <meta name="description" content="Manage your artisan profile, products, and orders on Mira-Bhayandar Heritage.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Variables */
+        :root {
+            --beige: #F7EDE2;
+            --coral: #FF8A65;
+            --light-brown: #D4B59A;
+            --dark-brown: #5A3928;
+            --white: #FFFFFF;
+            --soft-shadow: 0 4px 15px rgba(90, 57, 40, 0.08);
+            --hover-shadow: 0 8px 25px rgba(90, 57, 40, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-brown);
+            background-color: var(--beige);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-brown);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation - Fixed for two-line text */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--beige);
+            box-shadow: 0 2px 10px rgba(90, 57, 40, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h2 {
+            color: var(--dark-brown);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.2;
+            font-size: 1.4rem;
+            white-space: normal;
+            max-width: 180px;
+        }
+
+        .nav-logo h2::before {
+            content: "🏺";
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--coral);
+        }
+
+        .nav-auth, .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-brown);
+            transition: var(--transition);
+        }
+
+        /* Buttons */
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 138, 101, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #E57A5A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--light-brown);
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-brown);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 181, 154, 0.3);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            margin-top: 70px;
+            padding: 40px 0;
+            min-height: calc(100vh - 70px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .dashboard-header h1 {
+            margin-bottom: 0;
+        }
+
+        .welcome-message {
+            color: var(--dark-brown);
+            opacity: 0.8;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 16px;
+            box-shadow: var(--soft-shadow);
+            padding: 30px 25px;
+            text-align: center;
+            transition: var(--transition);
+            border-left: 4px solid var(--coral);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .dashboard-card h3 {
+            font-size: 2.5rem;
+            color: var(--coral);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .dashboard-card p {
+            color: var(--dark-brown);
+            margin: 0;
+        }
+
+        /* Tabs */
+        .dashboard-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--light-brown);
+            padding-bottom: 10px;
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            background: var(--white);
+            border: 2px solid var(--light-brown);
+            border-radius: 8px 8px 0 0;
+            color: var(--dark-brown);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .tab-button:hover {
+            background: var(--light-brown);
+            color: var(--white);
+        }
+
+        .tab-button.active {
+            background: var(--coral);
+            border-color: var(--coral);
+            color: var(--white);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 16px;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: rgba(255, 138, 101, 0.3);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--coral);
+            font-size: 1.3rem;
+            margin: 10px 0;
+        }
+
+        .product-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .status-active {
+            background: #E8F5E8;
+            color: #2E7D32;
+        }
+
+        .status-draft {
+            background: #FFF3E0;
+            color: #EF6C00;
+        }
+
+        .status-sold {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        /* Tables */
+        .table {
+            width: 100%;
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 181, 154, 0.3);
+        }
+
+        .table th {
+            background: var(--light-brown);
+            color: var(--white);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tr:hover {
+            background: rgba(247, 237, 226, 0.3);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-brown);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(212, 181, 154, 0.3);
+            border-radius: 8px;
+            background: var(--white);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.1);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .profile-card {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 4px solid var(--coral);
+        }
+
+        .profile-rating {
+            color: #FFC107;
+            margin: 10px 0;
+        }
+
+        /* Decorative Elements */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 138, 101, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            right: 10%;
+        }
+
+        .pattern-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 25% 25%, var(--coral) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, var(--light-brown) 2px, transparent 2px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .justify-center { justify-content: center; }
+        .align-center { align-items: center; }
+        .d-flex { display: flex; }
+        .mb-30 { margin-bottom: 30px; }
+        .mt-30 { margin-top: 30px; }
+        .mt-10 { margin-top: 10px; }
+        .text-muted { opacity: 0.7; }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--coral);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            z-index: 10000;
+            transition: var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-menu {
+                gap: 20px;
+            }
+            
+            .profile-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--beige);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(90, 57, 40, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .dashboard-tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                border-radius: 8px;
+                text-align: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-responsive {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-card {
+                padding: 20px 15px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Soft decorative elements -->
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+    <div class="pattern-bg"></div>
+
+    <!-- Enhanced Navigation with two-line logo -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Mira-Bhayandar<br>Heritage</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="marketplace.html" class="nav-link">Marketplace</a>
+                    <a href="events.html" class="nav-link">Events</a>
+                    <a href="impact.html" class="nav-link">Impact</a>
+                    <a href="get-involved.html" class="nav-link">Get Involved</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <div class="nav-user" id="navUser">
+                        <span id="userName">Priya Patel</span>
+                        <button class="btn-secondary" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="main-content">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Artisan Dashboard</h1>
+                    <p class="welcome-message">Welcome back, Priya! Here's your business overview.</p>
+                </div>
+                <button class="btn-primary" onclick="showAddProductModal()">
+                    <i class="fas fa-plus"></i> Add New Product
+                </button>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>₹42,850</h3>
+                    <p>Total Revenue</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>28</h3>
+                    <p>Products Sold</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>12</h3>
+                    <p>Active Products</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>4.8</h3>
+                    <p>Average Rating</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>7</h3>
+                    <p>Pending Orders</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>96%</h3>
+                    <p>Customer Satisfaction</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-button active" onclick="switchTab('products')">
+                    <i class="fas fa-box"></i> My Products
+                </button>
+                <button class="tab-button" onclick="switchTab('orders')">
+                    <i class="fas fa-shopping-cart"></i> Orders
+                </button>
+                <button class="tab-button" onclick="switchTab('profile')">
+                    <i class="fas fa-user"></i> Profile
+                </button>
+                <button class="tab-button" onclick="switchTab('analytics')">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </button>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products-tab" class="tab-content active">
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1556742393-37e77ca4c2a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Handwoven Shawl" class="product-img">
+                        <div class="product-info">
+                            <h3>Handwoven Shawl</h3>
+                            <span class="product-status status-active">Active</span>
+                            <p class="product-price">₹2,500</p>
+                            <p>Traditional patterns with natural dyes</p>
+                            <div class="d-flex justify-center mt-10" style="gap: 10px;">
+                                <button class="btn-secondary btn-small">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn-primary btn-small">
+                                    <i class="fas fa-chart-bar"></i> Stats
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1600004584563-9dab7a443861?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Wooden Sculpture" class="product-img">
+                        <div class="product-info">
+                            <h3>Wooden Sculpture</h3>
+                            <span class="product-status status-sold">Sold Out</span>
+                            <p class="product-price">₹3,800</p>
+                            <p>Carved from sustainable teak wood</p>
+                            <div class="d-flex justify-center mt-10" style="gap: 10px;">
+                                <button class="btn-secondary btn-small">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn-primary btn-small">
+                                    <i class="fas fa-sync"></i> Restock
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Traditional Clay Pot" class="product-img">
+                        <div class="product-info">
+                            <h3>Traditional Clay Pot</h3>
+                            <span class="product-status status-active">Active</span>
+                            <p class="product-price">₹1,200</p>
+                            <p>Ancient techniques, modern appeal</p>
+                            <div class="d-flex justify-center mt-10" style="gap: 10px;">
+                                <button class="btn-secondary btn-small">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn-primary btn-small">
+                                    <i class="fas fa-chart-bar"></i> Stats
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Product Card -->
+                    <div class="card" style="border: 2px dashed var(--light-brown); background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="showAddProductModal()">
+                        <div class="text-center">
+                            <i class="fas fa-plus" style="font-size: 3rem; color: var(--light-brown); margin-bottom: 15px;"></i>
+                            <h3>Add New Product</h3>
+                            <p class="text-muted">Showcase your latest creation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-tab" class="tab-content">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Product</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#MBH-2847</td>
+                                <td>Handwoven Shawl</td>
+                                <td>Anjali Mehta</td>
+                                <td>Oct 15, 2023</td>
+                                <td>₹2,500</td>
+                                <td><span class="product-status status-active">Shipped</span></td>
+                                <td>
+                                    <button class="btn-secondary btn-small">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#MBH-2846</td>
+                                <td>Wooden Sculpture</td>
+                                <td>Rahul Sharma</td>
+                                <td>Oct 14, 2023</td>
+                                <td>₹3,800</td>
+                                <td><span class="product-status status-active">Processing</span></td>
+                                <td>
+                                    <button class="btn-secondary btn-small">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#MBH-2843</td>
+                                <td>Traditional Clay Pot</td>
+                                <td>Priya Desai</td>
+                                <td>Oct 12, 2023</td>
+                                <td>₹1,200</td>
+                                <td><span class="product-status status-active">Delivered</span></td>
+                                <td>
+                                    <button class="btn-secondary btn-small">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profile-tab" class="tab-content">
+                <div class="profile-section">
+                    <div class="card profile-card">
+                        <img src="https://images.unsplash.com/photo-1594736797933-d0d69c3bc58d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Priya Patel" class="profile-avatar">
+                        <h3>Priya Patel</h3>
+                        <p class="text-muted">Textile Weaver</p>
+                        <div class="profile-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.8 (128 reviews)</span>
+                        </div>
+                        <p class="text-muted">Member since 2022</p>
+                        <button class="btn-primary mt-30">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                    </div>
+
+                    <div class="card" style="padding: 30px;">
+                        <h3>Profile Information</h3>
+                        <form>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" class="form-control" value="Priya Patel">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" class="form-control" value="priya.patel@example.com">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="craftType">Craft Specialization</label>
+                                <select id="craftType" class="form-control">
+                                    <option value="textiles" selected>Textiles & Weaving</option>
+                                    <option value="pottery">Pottery & Ceramics</option>
+                                    <option value="woodwork">Woodwork & Carving</option>
+                                    <option value="jewelry">Jewelry & Metalwork</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bio">Bio/Description</label>
+                                <textarea id="bio" class="form-control" rows="4">Master weaver with 12 years of experience in traditional textile patterns. Specializing in natural dyes and heritage weaving techniques passed down through generations.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" class="form-control" value="Bhayandar, Mumbai">
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary">Cancel</button>
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-tab" class="tab-content">
+                <div class="dashboard-grid">
+                    <div class="card" style="padding: 30px; grid-column: span 2;">
+                        <h3>Revenue Overview</h3>
+                        <div style="height: 300px; background: var(--beige); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-top: 20px;">
+                            <p class="text-muted">Revenue chart would be displayed here</p>
+                        </div>
+                    </div>
+                    <div class="card" style="padding: 30px;">
+                        <h3>Top Products</h3>
+                        <ul style="list-style: none; margin-top: 20px;">
+                            <li style="padding: 10px 0; border-bottom: 1px solid rgba(212, 181, 154, 0.3);">
+                                <strong>Handwoven Shawl</strong>
+                                <div class="text-muted">28 sales</div>
+                            </li>
+                            <li style="padding: 10px 0; border-bottom: 1px solid rgba(212, 181, 154, 0.3);">
+                                <strong>Wooden Sculpture</strong>
+                                <div class="text-muted">15 sales</div>
+                            </li>
+                            <li style="padding: 10px 0;">
+                                <strong>Traditional Clay Pot</strong>
+                                <div class="text-muted">12 sales</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card" style="padding: 30px;">
+                        <h3>Customer Reviews</h3>
+                        <div style="margin-top: 20px;">
+                            <div style="padding: 15px; background: var(--beige); border-radius: 8px; margin-bottom: 15px;">
+                                <div class="profile-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p>"Beautiful craftsmanship! The shawl exceeded my expectations."</p>
+                                <div class="text-muted">- Anjali Mehta</div>
+                            </div>
+                            <div style="padding: 15px; background: var(--beige); border-radius: 8px;">
+                                <div class="profile-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p>"Authentic traditional work. Will definitely order again!"</p>
+                                <div class="text-muted">- Rahul Sharma</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeAddProductModal()">&times;</span>
+            <h3>Add New Product</h3>
+            <form onsubmit="handleAddProduct(event)">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" class="form-control" placeholder="Enter product name" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" class="form-control" rows="3" placeholder="Describe your product..." required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Price (₹)</label>
+                        <input type="number" id="productPrice" class="form-control" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="textiles">Textiles</option>
+                            <option value="pottery">Pottery</option>
+                            <option value="woodwork">Woodwork</option>
+                            <option value="jewelry">Jewelry</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Product Image</label>
+                    <input type="file" id="productImage" class="form-control" accept="image/*">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddProductModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Your Firebase configuration - REPLACE WITH YOUR ACTUAL CONFIG
+        const firebaseConfig = {
+            apiKey: "your-api-key-from-firebase",
+            authDomain: "your-project.firebaseapp.com",
+            projectId: "your-actual-project-id",
+            storageBucket: "your-project.appspot.com",
+            messagingSenderId: "your-actual-sender-id",
+            appId: "your-actual-app-id"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+
+    <script>
+        // Dashboard functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Mira-Bhayandar Heritage - Artisan Dashboard loaded');
+            
+            // Initialize navigation
+            initNavigation();
+        });
+
+        function initNavigation() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.currentTarget.classList.add('active');
+        }
+
+        function showAddProductModal() {
+            document.getElementById('addProductModal').style.display = 'block';
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('addProductModal').style.display = 'none';
+            document.getElementById('addProductModal').querySelector('form').reset();
+        }
+
+        function handleAddProduct(event) {
+            event.preventDefault();
+            
+            // In a real implementation, this would send data to the server
+            alert('Product added successfully!');
+            closeAddProductModal();
+            
+            // Refresh the products list or add the new product dynamically
+            console.log('New product added');
+        }
+
+        function logout() {
+            // Logout functionality would go here
+            if (confirm('Are you sure you want to logout?')) {
+                // In a real implementation, this would clear authentication
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('addProductModal');
+            if (event.target === modal) {
+                closeAddProductModal();
+            }
+        }
+
+        // Enhanced authentication functions
+        async function registerUser(email, password, userData) {
+            try {
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Update profile
+                await user.updateProfile({
+                    displayName: userData.name
+                });
+                
+                // Add user data to Firestore
+                await db.collection('users').doc(user.uid).set({
+                    ...userData,
+                    createdAt: new Date()
+                });
+                
+                return user;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        async function loginUser(email, password) {
+            try {
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                return userCredential.user;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        // Product functions
+        async function loadProducts() {
+            const snapshot = await db.collection('products').where('isActive', '==', true).get();
+            return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        }
+
+        async function addToCart(productId, quantity = 1) {
+            const user = auth.currentUser;
+            if (!user) {
+                showLoginModal();
+                return false;
+            }
+            
+            await db.collection('carts').doc(user.uid).collection('items').doc(productId).set({
+                productId,
+                quantity,
+                addedAt: new Date()
+            }, { merge: true });
+            
+            return true;
+        }
+
+        // Event functions
+        async function loadEvents() {
+            const snapshot = await db.collection('events').where('isActive', '==', true).get();
+            return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        }
+
+        async function registerForEvent(eventId, registrationData) {
+            const user = auth.currentUser;
+            if (!user) {
+                showLoginModal();
+                return false;
+            }
+            
+            await db.collection('eventRegistrations').add({
+                eventId,
+                userId: user.uid,
+                ...registrationData,
+                registeredAt: new Date()
+            });
+            
+            return true;
+        }
+
+        // Auth state listener
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                // User is signed in
+                document.getElementById('navAuth').style.display = 'none';
+                document.getElementById('navUser').style.display = 'flex';
+                document.getElementById('userName').textContent = user.displayName || user.email;
+                
+                // Check user type and redirect to appropriate dashboard
+                checkUserTypeAndRedirect(user.uid);
+            } else {
+                // User is signed out
+                document.getElementById('navAuth').style.display = 'flex';
+                document.getElementById('navUser').style.display = 'none';
+                
+                // Redirect to home if on restricted pages
+                const currentPage = window.location.pathname.split('/').pop();
+                const restrictedPages = ['admin-dashboard.html', 'artisan-dashboard.html', 'marketplace.html'];
+                
+                if (restrictedPages.includes(currentPage)) {
+                    window.location.href = 'index.html';
+                }
+            }
+        });
+
+        async function checkUserTypeAndRedirect(uid) {
+            try {
+                const userDoc = await db.collection('users').doc(uid).get();
+                if (userDoc.exists) {
+                    const userData = userDoc.data();
+                    const currentPage = window.location.pathname.split('/').pop();
+                    
+                    if (userData.userType === 'admin' && currentPage !== 'admin-dashboard.html') {
+                        window.location.href = 'admin-dashboard.html';
+                    } else if (userData.userType === 'artisan' && currentPage !== 'artisan-dashboard.html') {
+                        window.location.href = 'artisan-dashboard.html';
+                    } else if ((userData.userType === 'customer' || !userData.userType) && 
+                            (currentPage === 'admin-dashboard.html' || currentPage === 'artisan-dashboard.html')) {
+                        window.location.href = 'index.html';
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking user type:', error);
+            }
+        }
+
+        // Enhanced button handlers
+        function handleCTAClick(action) {
+            const user = auth.currentUser;
+            
+            if ((action === 'marketplace' || action === 'events') && !user) {
+                showLoginModal();
+                return;
+            }
+            
+            // Redirect based on action
+            switch(action) {
+                case 'marketplace':
+                    window.location.href = 'marketplace.html';
+                    break;
+                case 'events':
+                    window.location.href = 'events.html';
+                    break;
+                case 'join-artisan':
+                    window.location.href = 'get-involved.html';
+                    break;
+            }
+        }
+
+        function handleProductClick(productId) {
+            if (!auth.currentUser) {
+                showLoginModal();
+                return;
+            }
+            
+            addToCart(productId).then(success => {
+                if (success) {
+                    alert('Product added to cart!');
+                    // Update cart count
+                    updateCartCount();
+                }
+            });
+        }
+
+        function handleEventRegistration(eventId, eventTitle) {
+            if (!auth.currentUser) {
+                showLoginModal();
+                return;
+            }
+            
+            // Show registration form or directly register
+            const participants = prompt(`How many participants for "${eventTitle}"?`, '1');
+            if (participants) {
+                registerForEvent(eventId, {
+                    participants: parseInt(participants),
+                    specialRequirements: ''
+                }).then(success => {
+                    if (success) {
+                        alert('Successfully registered for the event!');
+                    }
+                });
+            }
+        }
+
+        async function updateCartCount() {
+            const user = auth.currentUser;
+            if (user) {
+                const cartSnapshot = await db.collection('carts').doc(user.uid).collection('items').get();
+                const cartCount = cartSnapshot.size;
+                document.querySelector('.cart-count').textContent = cartCount;
+            }
+        }
+
+        // Initialize cart count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (auth.currentUser) {
+                updateCartCount();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Mira-Bhayandar Heritage</title>
+    <meta name="description" content="Join our cultural events, workshops, and heritage celebrations. Learn traditional crafts and connect with local artisans.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Variables */
+        :root {
+            --beige: #F7EDE2;
+            --coral: #FF8A65;
+            --light-brown: #D4B59A;
+            --dark-brown: #5A3928;
+            --white: #FFFFFF;
+            --soft-shadow: 0 4px 15px rgba(90, 57, 40, 0.08);
+            --hover-shadow: 0 8px 25px rgba(90, 57, 40, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-brown);
+            background-color: var(--beige);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-brown);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--beige);
+            box-shadow: 0 2px 10px rgba(90, 57, 40, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h2 {
+            color: var(--dark-brown);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.2;
+            font-size: 1.4rem;
+            white-space: normal;
+            max-width: 180px;
+        }
+
+        .nav-logo h2::before {
+            content: "🏺";
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--coral);
+        }
+
+        .nav-auth, .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-brown);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .events-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .events-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .events-hero-content h1 {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, var(--coral) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .events-hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 138, 101, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #E57A5A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--light-brown);
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-brown);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 181, 154, 0.3);
+        }
+
+        /* Events Section */
+        .events-section {
+            padding: 80px 0;
+            width: 100%;
+        }
+
+        .events-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Filter Sidebar */
+        .filter-sidebar {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--soft-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .filter-header h3 {
+            margin-bottom: 0;
+        }
+
+        .clear-filters {
+            background: none;
+            border: none;
+            color: var(--coral);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--coral);
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .date-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .date-input {
+            padding: 10px;
+            border: 2px solid var(--light-brown);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Events Header */
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-btn {
+            padding: 8px 12px;
+            border: 2px solid var(--light-brown);
+            border-radius: 8px;
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-btn.active {
+            background: var(--coral);
+            color: var(--white);
+            border-color: var(--coral);
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Event Card */
+        .event-card {
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 16px;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: rgba(255, 138, 101, 0.3);
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--coral);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .event-image {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.05);
+        }
+
+        .event-info {
+            padding: 25px;
+        }
+
+        .event-category {
+            color: var(--coral);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .event-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .event-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .event-date, .event-time, .event-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .event-date i, .event-time i, .event-location i {
+            color: var(--coral);
+            width: 16px;
+        }
+
+        .event-description {
+            color: var(--dark-brown);
+            opacity: 0.8;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 181, 154, 0.3);
+        }
+
+        .event-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--coral);
+        }
+
+        .event-price.free {
+            color: #4CAF50;
+        }
+
+        .event-stats {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: var(--dark-brown);
+            opacity: 0.7;
+        }
+
+        /* Featured Events */
+        .featured-events {
+            margin-bottom: 60px;
+        }
+
+        .featured-event {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            margin-bottom: 30px;
+        }
+
+        .featured-event-image {
+            position: relative;
+            height: 400px;
+        }
+
+        .featured-event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-event-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            background: var(--coral);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* Calendar View */
+        .calendar-view {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--soft-shadow);
+            margin-bottom: 50px;
+            display: none;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark-brown);
+            padding: 10px;
+        }
+
+        .calendar-date {
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-date.has-event {
+            background: var(--light-brown);
+            color: var(--white);
+        }
+
+        .calendar-date.today {
+            background: var(--coral);
+            color: var(--white);
+        }
+
+        .calendar-date:hover {
+            background: var(--coral);
+            color: var(--white);
+        }
+
+        /* Past Events */
+        .past-events {
+            margin-top: 60px;
+        }
+
+        .past-events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .past-event-card {
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .past-event-image {
+            width: 100%;
+            height: 150px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        /* Registration Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(90, 57, 40, 0.7);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(90, 57, 40, 0.2);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-brown);
+        }
+
+        .modal-close:hover {
+            color: var(--coral);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-brown);
+            border-radius: 8px;
+            background: var(--white);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.1);
+            outline: none;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .notification-success {
+            background: #2ecc71;
+        }
+
+        .notification-error {
+            background: #e74c3c;
+        }
+
+        .notification-info {
+            background: #3498db;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            border-top: 1px solid rgba(212, 181, 154, 0.5);
+            padding: 70px 0 30px;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3, .footer-section h4 {
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--dark-brown);
+        }
+
+        .footer-section h3::after, .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--coral);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--coral);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 50%;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--dark-brown);
+        }
+
+        .social-links a:hover {
+            background: var(--coral);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 181, 154, 0.5);
+            text-align: center;
+            color: var(--dark-brown);
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .justify-center { justify-content: center; }
+        .align-center { align-items: center; }
+        .d-flex { display: flex; }
+        .mb-30 { margin-bottom: 30px; }
+        .mt-30 { margin-top: 30px; }
+        .mt-10 { margin-top: 10px; }
+        .text-muted { opacity: 0.7; }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--coral);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            z-index: 10000;
+            transition: var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-menu {
+                gap: 20px;
+            }
+            
+            .events-container {
+                grid-template-columns: 250px 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--beige);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(90, 57, 40, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .events-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-sidebar {
+                position: static;
+            }
+            
+            .featured-event {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-event-image {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .events-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+            }
+            
+            .calendar-date {
+                padding: 10px 5px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .filter-sidebar {
+                padding: 20px;
+            }
+            
+            .event-info {
+                padding: 20px;
+            }
+            
+            .featured-event-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Mira-Bhayandar<br>Heritage</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="marketplace.html" class="nav-link">Marketplace</a>
+                    <a href="events.html" class="nav-link active">Events</a>
+                    <a href="impact.html" class="nav-link">Impact</a>
+                    <a href="get-involved.html" class="nav-link">Get Involved</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    
+                    <!-- AUTH SECTION - This will be dynamically updated -->
+                    <div class="nav-auth" id="navAuth">
+                        <a href="login.html" class="nav-link">Login</a>
+                        <a href="register.html" class="btn-primary">Register</a>
+                    </div>
+                    <div class="nav-user" id="navUser" style="display: none;">
+                        <span id="userName"></span>
+                        <button class="btn-secondary" onclick="globalAuth.logout()">Logout</button>
+                    </div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Events Hero Section -->
+    <section class="events-hero" id="main-content">
+        <div class="container">
+            <div class="events-hero-content">
+                <h1>Cultural Events & Workshops</h1>
+                <p>Immerse yourself in the rich heritage of Mira-Bhayandar through our curated events, workshops, and cultural celebrations. Learn traditional crafts from master artisans.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToEvents()">
+                        <i class="fas fa-calendar-alt"></i> View Events
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='#featured'">
+                        <i class="fas fa-star"></i> Featured Events
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section">
+        <div class="container">
+            <div class="events-container">
+                <!-- Filter Sidebar -->
+                <aside class="filter-sidebar">
+                    <div class="filter-header">
+                        <h3>Filters</h3>
+                        <button class="clear-filters" onclick="clearFilters()">Clear All</button>
+                    </div>
+
+                    <!-- Event Type Filter -->
+                    <div class="filter-group">
+                        <h4>Event Type</h4>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="workshop" checked>
+                                <label for="workshop">Workshops</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="festival">
+                                <label for="festival">Cultural Festivals</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="demonstration">
+                                <label for="demonstration">Live Demonstrations</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="exhibition">
+                                <label for="exhibition">Art Exhibitions</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="performance">
+                                <label for="performance">Cultural Performances</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date Filter -->
+                    <div class="filter-group">
+                        <h4>Date Range</h4>
+                        <div class="date-filter">
+                            <input type="date" class="date-input" id="start-date">
+                            <span class="text-center text-muted">to</span>
+                            <input type="date" class="date-input" id="end-date">
+                        </div>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <h4>Price</h4>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="free">
+                                <label for="free">Free Events</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="paid">
+                                <label for="paid">Paid Events</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Level Filter -->
+                    <div class="filter-group">
+                        <h4>Skill Level</h4>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="beginner">
+                                <label for="beginner">Beginner</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="intermediate">
+                                <label for="intermediate">Intermediate</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="advanced">
+                                <label for="advanced">Advanced</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="all-levels">
+                                <label for="all-levels">All Levels</label>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Events Content -->
+                <main class="events-content">
+                    <div class="events-header">
+                        <h2>Upcoming Events <span class="text-muted">(12 events)</span></h2>
+                        <div class="view-options">
+                            <button class="view-btn active" onclick="switchView('grid')"><i class="fas fa-th"></i></button>
+                            <button class="view-btn" onclick="switchView('calendar')"><i class="fas fa-calendar"></i></button>
+                            <button class="view-btn" onclick="switchView('list')"><i class="fas fa-list"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Featured Events -->
+                    <div class="featured-events" id="featured">
+                        <h3 class="mb-30">Featured Events</h3>
+                        
+                        <!-- Featured Event 1 -->
+                        <div class="featured-event">
+                            <div class="featured-event-image">
+                                <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Heritage Festival">
+                            </div>
+                            <div class="featured-event-content">
+                                <span class="featured-badge">Featured</span>
+                                <h3>Mira-Bhayandar Heritage Festival 2025</h3>
+                                <div class="event-meta">
+                                    <div class="event-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <span>November 15-17, 2025</span>
+                                    </div>
+                                    <div class="event-time">
+                                        <i class="far fa-clock"></i>
+                                        <span>10:00 AM - 8:00 PM</span>
+                                    </div>
+                                    <div class="event-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Mira-Bhayandar Grounds</span>
+                                    </div>
+                                </div>
+                                <p class="event-description">Experience the rich cultural heritage of Mira-Bhayandar in our annual three-day festival. Featuring traditional craft demonstrations, cultural performances, artisan markets, and authentic local cuisine.</p>
+                                <div class="event-footer">
+                                    <div class="event-price free">Free Entry</div>
+                                    <div class="event-stats">
+                                        <span><i class="fas fa-users"></i> 500+ Attendees</span>
+                                        <span><i class="fas fa-star"></i> 4.8/5</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary mt-30" onclick="registerEvent('heritage-festival')">
+                                    <i class="fas fa-ticket-alt"></i> Register Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Events Grid -->
+                    <div class="events-grid" id="eventsGrid">
+                        <!-- Event 1 -->
+                        <div class="event-card">
+                            <div class="event-badge">Popular</div>
+                            <div class="event-image">
+                                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Pottery Workshop">
+                            </div>
+                            <div class="event-info">
+                                <div class="event-category">Workshop</div>
+                                <h3 class="event-title">Traditional Pottery Making</h3>
+                                <div class="event-meta">
+                                    <div class="event-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <span>October 25, 2025</span>
+                                    </div>
+                                    <div class="event-time">
+                                        <i class="far fa-clock"></i>
+                                        <span>10:00 AM - 4:00 PM</span>
+                                    </div>
+                                    <div class="event-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Heritage Center</span>
+                                    </div>
+                                </div>
+                                <p class="event-description">Learn the ancient art of pottery from master artisan Rajesh Sharma. Create your own traditional clay pieces using techniques passed down through generations.</p>
+                                <div class="event-footer">
+                                    <div class="event-price">₹800</div>
+                                    <div class="event-stats">
+                                        <span><i class="fas fa-users"></i> 8/12 spots</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary" style="width: 100%; margin-top: 15px;" onclick="registerEvent('pottery-workshop')">
+                                    <i class="fas fa-ticket-alt"></i> Register Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Event 2 -->
+                        <div class="event-card">
+                            <div class="event-badge">New</div>
+                            <div class="event-image">
+                                <img src="https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Textile Weaving">
+                            </div>
+                            <div class="event-info">
+                                <div class="event-category">Demonstration</div>
+                                <h3 class="event-title">Traditional Textile Weaving</h3>
+                                <div class="event-meta">
+                                    <div class="event-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <span>November 2, 2025</span>
+                                    </div>
+                                    <div class="event-time">
+                                        <i class="far fa-clock"></i>
+                                        <span>2:00 PM - 5:00 PM</span>
+                                    </div>
+                                    <div class="event-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Community Hall</span>
+                                    </div>
+                                </div>
+                                <p class="event-description">Watch master weaver Priya Patel create intricate patterns using traditional looms. Learn about natural dyes and weaving techniques unique to our region.</p>
+                                <div class="event-footer">
+                                    <div class="event-price free">Free</div>
+                                    <div class="event-stats">
+                                        <span><i class="fas fa-users"></i> 45 attending</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary" style="width: 100%; margin-top: 15px;" onclick="registerEvent('weaving-demo')">
+                                    <i class="fas fa-ticket-alt"></i> Register Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Event 3 -->
+                        <div class="event-card">
+                            <div class="event-image">
+                                <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Wood Carving">
+                            </div>
+                            <div class="event-info">
+                                <div class="event-category">Workshop</div>
+                                <h3 class="event-title">Wood Carving for Beginners</h3>
+                                <div class="event-meta">
+                                    <div class="event-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <span>November 8, 2025</span>
+                                    </div>
+                                    <div class="event-time">
+                                        <i class="far fa-clock"></i>
+                                        <span>9:00 AM - 3:00 PM</span>
+                                    </div>
+                                    <div class="event-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Heritage Center</span>
+                                    </div>
+                                </div>
+                                <p class="event-description">Discover the art of traditional wood carving with master craftsman Sunil Kumar. Learn basic techniques and create your own small wooden artifact.</p>
+                                <div class="event-footer">
+                                    <div class="event-price">₹1,200</div>
+                                    <div class="event-stats">
+                                        <span><i class="fas fa-users"></i> 6/10 spots</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary" style="width: 100%; margin-top: 15px;" onclick="registerEvent('wood-carving')">
+                                    <i class="fas fa-ticket-alt"></i> Register Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Event 4 -->
+                        <div class="event-card">
+                            <div class="event-badge">Limited Spots</div>
+                            <div class="event-image">
+                                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Embroidery Workshop">
+                            </div>
+                            <div class="event-info">
+                                <div class="event-category">Workshop</div>
+                                <h3 class="event-title">Traditional Phulkari Embroidery</h3>
+                                <div class="event-meta">
+                                    <div class="event-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <span>November 12, 2025</span>
+                                    </div>
+                                    <div class="event-time">
+                                        <i class="far fa-clock"></i>
+                                        <span>11:00 AM - 2:00 PM</span>
+                                    </div>
+                                    <div class="event-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Artisan Studio</span>
+                                    </div>
+                                </div>
+                                <p class="event-description">Learn the beautiful art of Phulkari embroidery from Meena Joshi. Create your own embroidered piece using traditional patterns and techniques.</p>
+                                <div class="event-footer">
+                                    <div class="event-price">₹900</div>
+                                    <div class="event-stats">
+                                        <span><i class="fas fa-users"></i> 4/8 spots</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary" style="width: 100%; margin-top: 15px;" onclick="registerEvent('embroidery-workshop')">
+                                    <i class="fas fa-ticket-alt"></i> Register Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Event 5 -->
+                        <div class="event-card">
+                            <div class="event-image">
+                                <img src="https://images.unsplash.com/photo-1460661419209-00c9d41e13fc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cultural Performance">
+                            </div>
+                            <div class="event-info">
+                                <div class="event-category">Performance</div>
+                                <h3 class="event-title">Folk Music & Dance Evening</h3>
+                                <div class="event-meta">
+                                    <div class="event-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <span>November 20, 2025</span>
+                                    </div>
+                                    <div class="event-time">
+                                        <i class="far fa-clock"></i>
+                                        <span>6:00 PM - 9:00 PM</span>
+                                    </div>
+                                    <div class="event-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Community Amphitheater</span>
+                                    </div>
+                                </div>
+                                <p class="event-description">An evening of traditional folk music and dance performances showcasing the cultural diversity of Mira-Bhayandar region.</p>
+                                <div class="event-footer">
+                                    <div class="event-price">₹300</div>
+                                    <div class="event-stats">
+                                        <span><i class="fas fa-users"></i> 120 attending</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary" style="width: 100%; margin-top: 15px;" onclick="registerEvent('folk-performance')">
+                                    <i class="fas fa-ticket-alt"></i> Register Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Event 6 -->
+                        <div class="event-card">
+                            <div class="event-badge">Kids Friendly</div>
+                            <div class="event-image">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Children's Workshop">
+                            </div>
+                            <div class="event-info">
+                                <div class="event-category">Workshop</div>
+                                <h3 class="event-title">Traditional Crafts for Kids</h3>
+                                <div class="event-meta">
+                                    <div class="event-date">
+                                        <i class="far fa-calendar-alt"></i>
+                                        <span>November 25, 2025</span>
+                                    </div>
+                                    <div class="event-time">
+                                        <i class="far fa-clock"></i>
+                                        <span>10:00 AM - 12:00 PM</span>
+                                    </div>
+                                    <div class="event-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Heritage Center</span>
+                                    </div>
+                                </div>
+                                <p class="event-description">A fun and educational workshop where children can learn about traditional crafts through hands-on activities and games.</p>
+                                <div class="event-footer">
+                                    <div class="event-price">₹500</div>
+                                    <div class="event-stats">
+                                        <span><i class="fas fa-users"></i> 12/15 spots</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary" style="width: 100%; margin-top: 15px;" onclick="registerEvent('kids-workshop')">
+                                    <i class="fas fa-ticket-alt"></i> Register Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar View (Hidden by default) -->
+                    <div class="calendar-view" id="calendarView">
+                        <div class="calendar-header">
+                            <h3>November 2025</h3>
+                            <div class="view-options">
+                                <button class="btn-secondary"><i class="fas fa-chevron-left"></i></button>
+                                <button class="btn-secondary">Today</button>
+                                <button class="btn-secondary"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-day">Sun</div>
+                            <div class="calendar-day">Mon</div>
+                            <div class="calendar-day">Tue</div>
+                            <div class="calendar-day">Wed</div>
+                            <div class="calendar-day">Thu</div>
+                            <div class="calendar-day">Fri</div>
+                            <div class="calendar-day">Sat</div>
+                            
+                            <!-- Calendar dates would be dynamically generated -->
+                            <div class="calendar-date">26</div>
+                            <div class="calendar-date">27</div>
+                            <div class="calendar-date">28</div>
+                            <div class="calendar-date">29</div>
+                            <div class="calendar-date">30</div>
+                            <div class="calendar-date">31</div>
+                            <div class="calendar-date">1</div>
+                            <div class="calendar-date">2</div>
+                            <div class="calendar-date has-event">3</div>
+                            <div class="calendar-date">4</div>
+                            <div class="calendar-date">5</div>
+                            <div class="calendar-date">6</div>
+                            <div class="calendar-date">7</div>
+                            <div class="calendar-date">8</div>
+                            <div class="calendar-date has-event">9</div>
+                            <div class="calendar-date">10</div>
+                            <div class="calendar-date">11</div>
+                            <div class="calendar-date has-event">12</div>
+                            <div class="calendar-date">13</div>
+                            <div class="calendar-date">14</div>
+                            <div class="calendar-date has-event">15</div>
+                            <div class="calendar-date has-event">16</div>
+                            <div class="calendar-date has-event">17</div>
+                            <div class="calendar-date">18</div>
+                            <div class="calendar-date">19</div>
+                            <div class="calendar-date has-event">20</div>
+                            <div class="calendar-date">21</div>
+                            <div class="calendar-date">22</div>
+                            <div class="calendar-date">23</div>
+                            <div class="calendar-date">24</div>
+                            <div class="calendar-date has-event">25</div>
+                            <div class="calendar-date">26</div>
+                            <div class="calendar-date">27</div>
+                            <div class="calendar-date">28</div>
+                            <div class="calendar-date">29</div>
+                            <div class="calendar-date">30</div>
+                        </div>
+                    </div>
+
+                    <!-- Past Events Section -->
+                    <div class="past-events">
+                        <h3 class="mb-30">Past Events</h3>
+                        <div class="past-events-grid">
+                            <!-- Past Event 1 -->
+                            <div class="past-event-card">
+                                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Clay Workshop" class="past-event-image">
+                                <h4>Clay Art Workshop</h4>
+                                <p><strong>Date:</strong> September 15, 2025</p>
+                                <p><strong>Participants:</strong> 18</p>
+                                <p class="text-muted">Participants created beautiful clay sculptures using traditional techniques.</p>
+                            </div>
+                            
+                            <!-- Past Event 2 -->
+                            <div class="past-event-card">
+                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Weaving Demo" class="past-event-image">
+                                <h4>Textile Weaving Demo</h4>
+                                <p><strong>Date:</strong> August 28, 2025</p>
+                                <p><strong>Participants:</strong> 35</p>
+                                <p class="text-muted">Live demonstration of traditional weaving techniques and patterns.</p>
+                            </div>
+                            
+                            <!-- Past Event 3 -->
+                            <div class="past-event-card">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cultural Night" class="past-event-image">
+                                <h4>Cultural Heritage Night</h4>
+                                <p><strong>Date:</strong> July 22, 2025</p>
+                                <p><strong>Participants:</strong> 120</p>
+                                <p class="text-muted">An evening celebrating local traditions with music, dance, and food.</p>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registrationModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <h3>Register for Event</h3>
+            <p id="modalEventTitle" class="text-muted mb-30">Event details will appear here</p>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="regFullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="regEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="regPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Number of Participants</label>
+                    <select class="form-control" id="regParticipants" required>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Special Requirements</label>
+                    <textarea class="form-control" id="regRequirements" rows="3" placeholder="Any dietary restrictions, accessibility needs, or other requirements"></textarea>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%;">
+                    <i class="fas fa-check-circle"></i> Complete Registration
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mira-Bhayandar Heritage</h3>
+                    <p>Preserving cultural heritage and empowering local artisans through digital innovation and community support.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Marketplace</a></li>
+                        <li><a href="events.html"><i class="fas fa-chevron-right"></i> Events</a></li>
+                        <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Get Involved</h4>
+                    <ul>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Join as Artisan</a></li>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Volunteer</a></li>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Partner With Us</a></li>
+                        <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Mira-Bhayandar Heritage Center<br>Near Bhayandar Station<br>Mira Road, Thane District</p>
+                    <p><i class="fas fa-phone"></i> +91 22 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@mirabhayandarheritage.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mira-Bhayandar Heritage. All rights reserved.</p>
+                <p class="text-muted">
+                    <a href="privacy.html">Privacy Policy</a> | 
+                    <a href="terms.html">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+      // Firebase Configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyA64fz3DnTjWZpoAE0dCa8uhQWqhBs_9Rg",
+        authDomain: "mira-bhayandar-heritage.firebaseapp.com",
+        projectId: "mira-bhayandar-heritage",
+        storageBucket: "mira-bhayandar-heritage.firebasestorage.app",
+        messagingSenderId: "829253189414",
+        appId: "1:829253189414:web:3a05760d538a52d0778be7"
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+    </script>
+
+    <!-- Global Auth System -->
+    <script src="global-auth.js"></script>
+
+    <!-- Auth Manager -->
+    <script src="auth.js"></script>
+
+    <!-- Events JavaScript -->
+    <script>
+        // Events page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Mira-Bhayandar Heritage - Events Page loaded');
+            
+            // === AUTHENTICATION CHECK ===
+            // Redirect to login if not authenticated
+            if (!authManager || !authManager.isLoggedIn()) {
+                console.log('User not logged in, redirecting to login...');
+                const returnUrl = encodeURIComponent(window.location.href);
+                window.location.href = `login.html?return=${returnUrl}`;
+                return;
+            }
+            
+            // Initialize navigation
+            initNavigation();
+            
+            // Add scroll effect to navbar
+            window.addEventListener('scroll', handleNavbarScroll);
+            
+            // Initialize filter functionality
+            initFilters();
+            
+            // Initialize registration form
+            initRegistrationForm();
+            
+            // Load user data
+            loadUserRegistrations();
+        });
+
+        function initNavigation() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        function initFilters() {
+            // Filter functionality would be implemented here
+            const filterOptions = document.querySelectorAll('.filter-option input');
+            filterOptions.forEach(option => {
+                option.addEventListener('change', function() {
+                    filterEvents();
+                });
+            });
+
+            // Date filter
+            const dateInputs = document.querySelectorAll('.date-input');
+            dateInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    filterEvents();
+                });
+            });
+        }
+
+        function initRegistrationForm() {
+            const form = document.getElementById('registrationForm');
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await handleRegistrationSubmit();
+            });
+        }
+
+        async function loadUserRegistrations() {
+            // Load user's event registrations
+            try {
+                const user = authManager.getCurrentUser();
+                if (user) {
+                    const registrationsSnapshot = await db.collection('eventRegistrations')
+                        .where('userId', '==', user.uid)
+                        .get();
+                    
+                    updateRegisteredEventsUI(registrationsSnapshot);
+                }
+            } catch (error) {
+                console.error('Error loading user registrations:', error);
+            }
+        }
+
+        function updateRegisteredEventsUI(registrationsSnapshot) {
+            // Update UI to show which events user is registered for
+            const registeredEvents = registrationsSnapshot.docs.map(doc => doc.data().eventId);
+            
+            registeredEvents.forEach(eventId => {
+                const registerButton = document.querySelector(`[onclick="registerEvent('${eventId}')"]`);
+                if (registerButton) {
+                    registerButton.innerHTML = '<i class="fas fa-check"></i> Registered';
+                    registerButton.classList.remove('btn-primary');
+                    registerButton.classList.add('btn-secondary');
+                    registerButton.disabled = true;
+                }
+            });
+        }
+
+        function filterEvents() {
+            // Event filtering logic would go here
+            console.log('Filtering events...');
+        }
+
+        function clearFilters() {
+            const filterInputs = document.querySelectorAll('.filter-option input');
+            filterInputs.forEach(input => {
+                input.checked = false;
+            });
+            
+            const dateInputs = document.querySelectorAll('.date-input');
+            dateInputs.forEach(input => {
+                input.value = '';
+            });
+            
+            filterEvents();
+        }
+
+        function switchView(viewType) {
+            const eventsGrid = document.getElementById('eventsGrid');
+            const calendarView = document.getElementById('calendarView');
+            const viewButtons = document.querySelectorAll('.view-btn');
+            
+            // Update active button
+            viewButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide views
+            if (viewType === 'grid') {
+                eventsGrid.style.display = 'grid';
+                calendarView.style.display = 'none';
+            } else if (viewType === 'calendar') {
+                eventsGrid.style.display = 'none';
+                calendarView.style.display = 'block';
+            } else if (viewType === 'list') {
+                eventsGrid.style.display = 'grid';
+                calendarView.style.display = 'none';
+                // Would convert to list view in actual implementation
+            }
+        }
+
+        let currentEventId = '';
+
+        function registerEvent(eventId) {
+            const user = authManager.getCurrentUser();
+            
+            if (!user) {
+                showNotification('Please log in to register for events.', 'error');
+                return;
+            }
+
+            currentEventId = eventId;
+            const modal = document.getElementById('registrationModal');
+            const eventTitle = document.getElementById('modalEventTitle');
+            
+            // Set event title in modal based on eventId
+            const eventTitles = {
+                'pottery-workshop': 'Traditional Pottery Making Workshop',
+                'weaving-demo': 'Traditional Textile Weaving Demonstration',
+                'wood-carving': 'Wood Carving for Beginners Workshop',
+                'embroidery-workshop': 'Traditional Phulkari Embroidery Workshop',
+                'folk-performance': 'Folk Music & Dance Evening',
+                'kids-workshop': 'Traditional Crafts for Kids Workshop',
+                'heritage-festival': 'Mira-Bhayandar Heritage Festival 2025'
+            };
+            
+            eventTitle.textContent = eventTitles[eventId] || 'Selected Event';
+            
+            // Pre-fill user data if available
+            document.getElementById('regFullName').value = user.displayName || '';
+            document.getElementById('regEmail').value = user.email || '';
+            
+            modal.style.display = 'flex';
+        }
+
+        async function handleRegistrationSubmit() {
+            const user = authManager.getCurrentUser();
+            
+            if (!user) {
+                showNotification('Please log in to register for events.', 'error');
+                return;
+            }
+
+            const formData = {
+                fullName: document.getElementById('regFullName').value,
+                email: document.getElementById('regEmail').value,
+                phone: document.getElementById('regPhone').value,
+                participants: parseInt(document.getElementById('regParticipants').value),
+                requirements: document.getElementById('regRequirements').value,
+                eventId: currentEventId,
+                userId: user.uid,
+                registeredAt: new Date()
+            };
+
+            try {
+                // Save registration to Firestore
+                await db.collection('eventRegistrations').add(formData);
+                
+                showNotification('Successfully registered for the event!', 'success');
+                closeModal();
+                
+                // Update UI to show registered status
+                const registerButton = document.querySelector(`[onclick="registerEvent('${currentEventId}')"]`);
+                if (registerButton) {
+                    registerButton.innerHTML = '<i class="fas fa-check"></i> Registered';
+                    registerButton.classList.remove('btn-primary');
+                    registerButton.classList.add('btn-secondary');
+                    registerButton.disabled = true;
+                }
+                
+            } catch (error) {
+                console.error('Error registering for event:', error);
+                showNotification('Failed to register for the event. Please try again.', 'error');
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('registrationModal');
+            modal.style.display = 'none';
+            document.getElementById('registrationForm').reset();
+            currentEventId = '';
+        }
+
+        function scrollToEvents() {
+            document.querySelector('.events-section').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#2ecc71' : type === 'error' ? '#e74c3c' : '#3498db'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-weight: 500;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation' : 'info'}-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Enhanced event interaction functions
+        function shareEvent(eventId, eventTitle) {
+            if (navigator.share) {
+                navigator.share({
+                    title: eventTitle,
+                    text: `Join this amazing cultural event from Mira-Bhayandar Heritage!`,
+                    url: `${window.location.origin}/events.html#${eventId}`
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const shareUrl = `${window.location.origin}/events.html#${eventId}`;
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    showNotification('Event link copied to clipboard!', 'success');
+                });
+            }
+        }
+
+        function addToCalendar(eventId, eventData) {
+            // Implement calendar integration
+            showNotification('Calendar integration coming soon!', 'info');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('registrationModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

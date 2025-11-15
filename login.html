@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mira-Bhayandar Heritage</title>
+    <meta name="description" content="Sign in to your Mira-Bhayandar Heritage account to access exclusive features and manage your artisan profile.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Variables */
+        :root {
+            --beige: #F7EDE2;
+            --coral: #FF8A65;
+            --light-brown: #D4B59A;
+            --dark-brown: #5A3928;
+            --white: #FFFFFF;
+            --error: #e74c3c;
+            --success: #2ecc71;
+            --soft-shadow: 0 4px 15px rgba(90, 57, 40, 0.08);
+            --hover-shadow: 0 8px 25px rgba(90, 57, 40, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-brown);
+            background-color: var(--beige);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-brown);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation - Fixed for two-line text */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--beige);
+            box-shadow: 0 2px 10px rgba(90, 57, 40, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h2 {
+            color: var(--dark-brown);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.2;
+            font-size: 1.4rem;
+            white-space: normal;
+            max-width: 180px;
+        }
+
+        .nav-logo h2::before {
+            content: "🏺";
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--coral);
+        }
+
+        .nav-auth, .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-brown);
+            transition: var(--transition);
+        }
+
+        /* Buttons */
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 138, 101, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #E57A5A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--light-brown);
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-brown);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 181, 154, 0.3);
+        }
+
+        /* Auth Section - Horizontal Layout */
+        .auth-section {
+            margin-top: 70px;
+            height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .auth-card:hover {
+            box-shadow: var(--hover-shadow);
+        }
+
+        .auth-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 20px;
+            border-right: 1px solid rgba(212, 181, 154, 0.3);
+        }
+
+        .auth-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--dark-brown);
+        }
+
+        .auth-card > p {
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .auth-btn {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-brown);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(212, 181, 154, 0.3);
+            border-radius: 8px;
+            background: var(--white);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.1);
+            outline: none;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .checkmark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--light-brown);
+            border-radius: 3px;
+            margin-right: 10px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .checkbox-label input:checked + .checkmark {
+            background: var(--coral);
+            border-color: var(--coral);
+        }
+
+        .checkbox-label input:checked + .checkmark::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .forgot-password {
+            color: var(--coral);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--light-brown);
+        }
+
+        .auth-divider span {
+            background: var(--white);
+            padding: 0 15px;
+            color: var(--dark-brown);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .btn-google {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(212, 181, 154, 0.5);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--dark-brown);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+
+        .btn-google:hover {
+            border-color: var(--coral);
+            background: var(--beige);
+        }
+
+        .auth-footer {
+            text-align: center;
+        }
+
+        .auth-footer a {
+            color: var(--coral);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .admin-login {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 181, 154, 0.3);
+        }
+
+        .admin-login a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .admin-login a:hover {
+            color: var(--coral);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: var(--hover-shadow);
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+        }
+
+        .close:hover {
+            color: var(--dark-brown);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Error and Success Messages */
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-error {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--error);
+            color: var(--error);
+        }
+
+        .alert-success {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--success);
+            color: var(--success);
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        /* Decorative Elements */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 138, 101, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            right: 10%;
+        }
+
+        .pattern-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 25% 25%, var(--coral) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, var(--light-brown) 2px, transparent 2px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .justify-center { justify-content: center; }
+        .align-center { align-items: center; }
+        .d-flex { display: flex; }
+        .mb-30 { margin-bottom: 30px; }
+        .mt-30 { margin-top: 30px; }
+        .mt-10 { margin-top: 10px; }
+        .text-muted { opacity: 0.7; }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--coral);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            z-index: 10000;
+            transition: var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-menu {
+                gap: 20px;
+            }
+            
+            .auth-card {
+                max-width: 900px;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--beige);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(90, 57, 40, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .auth-card {
+                flex-direction: column;
+                padding: 30px;
+                max-width: 600px;
+            }
+            
+            .auth-left {
+                border-right: none;
+                border-bottom: 1px solid rgba(212, 181, 154, 0.3);
+                padding-right: 0;
+                padding-bottom: 30px;
+            }
+            
+            .auth-right {
+                padding-top: 30px;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .auth-section {
+                height: auto;
+                min-height: calc(100vh - 70px);
+                padding: 40px 20px;
+            }
+            
+            .auth-card {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .auth-card {
+                padding: 20px 15px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Soft decorative elements -->
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+    <div class="pattern-bg"></div>
+
+    <!-- Enhanced Navigation with two-line logo -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Mira-Bhayandar<br>Heritage</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="marketplace.html" class="nav-link" id="marketplaceLink">Marketplace</a>
+                    <a href="events.html" class="nav-link" id="eventsLink">Events</a>
+                    <a href="impact.html" class="nav-link">Impact</a>
+                    <a href="get-involved.html" class="nav-link">Get Involved</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    
+                    <!-- AUTH SECTION - This will be dynamically updated -->
+                    <div class="nav-auth" id="navAuth">
+                        <a href="login.html" class="nav-link active">Login</a>
+                        <a href="register.html" class="btn-primary">Register</a>
+                    </div>
+                    <div class="nav-user" id="navUser" style="display: none;">
+                        <span id="userName"></span>
+                        <button class="btn-secondary" onclick="globalAuth.logout()">Logout</button>
+                    </div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Section -->
+    <section class="auth-section" id="main-content">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-left">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your Mira-Bhayandar Heritage account</p>
+
+                    <!-- Alert Messages -->
+                    <div id="alertContainer"></div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password" onclick="showForgotPassword()">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn-primary auth-btn" id="loginButton">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                    </form>
+
+                    <div class="auth-divider">
+                        <span>Or continue with</span>
+                    </div>
+
+                    <button class="btn-google" id="googleLoginButton">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M16.5 9.20455C16.5 8.56636 16.4318 7.95227 16.3068 7.36364H9V10.845H13.1932C13.0341 11.97 12.3636 12.9232 11.3864 13.5614V15.6191H14.1136C15.6182 14.2523 16.5 12.2045 16.5 9.20455Z" fill="#4285F4"/>
+                            <path d="M9 17C11.15 17 12.9636 16.2886 14.1136 15.1191L11.3864 13.0614C10.6864 13.5314 9.78636 13.8295 8.86364 13.8295C6.79091 13.8295 5.04545 12.45 4.43636 10.5795H1.63636V12.6841C2.77273 14.9114 5.13636 16.5 9 16.5Z" fill="#34A853"/>
+                            <path d="M4.43636 10.5795C4.23636 10.0068 4.13636 9.39318 4.13636 8.76136C4.13636 8.12955 4.23636 7.51591 4.43636 6.94318V4.83864H1.63636C0.990909 6.10227 0.636364 7.53182 0.636364 9C0.636364 10.4682 0.990909 11.8977 1.63636 13.1614L4.43636 10.5795Z" fill="#FBBC05"/>
+                            <path d="M9 3.67045C10.65 3.67045 12.1091 4.28727 13.2091 5.29773L14.1705 4.33636C12.9591 3.20455 11.15 2.5 9 2.5C5.13636 2.5 2.77273 4.58864 1.63636 7.33864L4.43636 9.44318C5.04545 7.57273 6.79091 6.19318 8.86364 6.19318C9.78636 6.19318 10.6864 6.49136 11.3864 6.96136L14.1136 4.90364C12.9636 3.71136 11.15 3 9 3Z" fill="#EA4335"/>
+                        </svg>
+                        Continue with Google
+                    </button>
+                </div>
+                
+                <div class="auth-right">
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="register.html">Sign up here</a></p>
+                    </div>
+
+                    <!-- Admin Login Link -->
+                    <div class="admin-login">
+                        <a href="#" onclick="showAdminLogin()">Admin Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminLogin()">&times;</span>
+            <h3>Admin Login</h3>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" class="form-control" placeholder="Enter admin username" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary" id="adminLoginButton">
+                        <i class="fas fa-user-shield"></i> Login as Admin
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeAdminLogin()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeForgotPassword()">&times;</span>
+            <h3>Reset Password</h3>
+            <p>Enter your email address and we'll send you a link to reset your password.</p>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" id="resetEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary" id="resetPasswordButton">
+                        <i class="fas fa-paper-plane"></i> Send Reset Link
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeForgotPassword()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Your Firebase Configuration -->
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA64fz3DnTjWZpoAE0dCa8uhQWqhBs_9Rg",
+            authDomain: "mira-bhayandar-heritage.firebaseapp.com",
+            projectId: "mira-bhayandar-heritage",
+            storageBucket: "mira-bhayandar-heritage.firebasestorage.app",
+            messagingSenderId: "829253189414",
+            appId: "1:829253189414:web:3a05760d538a52d0778be7"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Make them globally available
+        window.auth = auth;
+        window.db = db;
+
+        console.log('Firebase initialized successfully');
+    </script>
+
+    <!-- Global Auth System -->
+    <script src="global-auth.js"></script>
+
+    <!-- Auth Manager -->
+    <script src="auth.js"></script>
+
+    <!-- Login Page Script -->
+    <script>
+        // UI Helper Functions for Login Page
+        const loginUI = {
+            // Show alert message
+            showAlert(message, type = 'error') {
+                const alertContainer = document.getElementById('alertContainer');
+                const alertClass = type === 'error' ? 'alert-error' : 'alert-success';
+                const icon = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+                
+                alertContainer.innerHTML = `
+                    <div class="alert ${alertClass}">
+                        <i class="${icon}"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                // Auto-hide success messages after 5 seconds
+                if (type === 'success') {
+                    setTimeout(() => {
+                        alertContainer.innerHTML = '';
+                    }, 5000);
+                }
+            },
+            
+            // Clear alert messages
+            clearAlerts() {
+                document.getElementById('alertContainer').innerHTML = '';
+            },
+            
+            // Set button loading state
+            setButtonLoading(button, isLoading) {
+                if (isLoading) {
+                    button.disabled = true;
+                    button.innerHTML = '<span class="spinner"></span> Signing In...';
+                } else {
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+                }
+            },
+            
+            // Set Google button loading state
+            setGoogleButtonLoading(button, isLoading) {
+                if (isLoading) {
+                    button.disabled = true;
+                    button.innerHTML = '<span class="spinner"></span> Signing In...';
+                } else {
+                    button.disabled = false;
+                    button.innerHTML = `
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M16.5 9.20455C16.5 8.56636 16.4318 7.95227 16.3068 7.36364H9V10.845H13.1932C13.0341 11.97 12.3636 12.9232 11.3864 13.5614V15.6191H14.1136C15.6182 14.2523 16.5 12.2045 16.5 9.20455Z" fill="#4285F4"/>
+                            <path d="M9 17C11.15 17 12.9636 16.2886 14.1136 15.1191L11.3864 13.0614C10.6864 13.5314 9.78636 13.8295 8.86364 13.8295C6.79091 13.8295 5.04545 12.45 4.43636 10.5795H1.63636V12.6841C2.77273 14.9114 5.13636 16.5 9 16.5Z" fill="#34A853"/>
+                            <path d="M4.43636 10.5795C4.23636 10.0068 4.13636 9.39318 4.13636 8.76136C4.13636 8.12955 4.23636 7.51591 4.43636 6.94318V4.83864H1.63636C0.990909 6.10227 0.636364 7.53182 0.636364 9C0.636364 10.4682 0.990909 11.8977 1.63636 13.1614L4.43636 10.5795Z" fill="#FBBC05"/>
+                            <path d="M9 3.67045C10.65 3.67045 12.1091 4.28727 13.2091 5.29773L14.1705 4.33636C12.9591 3.20455 11.15 2.5 9 2.5C5.13636 2.5 2.77273 4.58864 1.63636 7.33864L4.43636 9.44318C5.04545 7.57273 6.79091 6.19318 8.86364 6.19318C9.78636 6.19318 10.6864 6.49136 11.3864 6.96136L14.1136 4.90364C12.9636 3.71136 11.15 3 9 3Z" fill="#EA4335"/>
+                        </svg>
+                        Continue with Google
+                    `;
+                }
+            },
+            
+            // Set admin button loading state
+            setAdminButtonLoading(button, isLoading) {
+                if (isLoading) {
+                    button.disabled = true;
+                    button.innerHTML = '<span class="spinner"></span> Logging In...';
+                } else {
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fas fa-user-shield"></i> Login as Admin';
+                }
+            },
+            
+            // Set reset password button loading state
+            setResetButtonLoading(button, isLoading) {
+                if (isLoading) {
+                    button.disabled = true;
+                    button.innerHTML = '<span class="spinner"></span> Sending...';
+                } else {
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fas fa-paper-plane"></i> Send Reset Link';
+                }
+            }
+        };
+
+        // Login page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Mira-Bhayandar Heritage - Login page loaded');
+            
+            // === AUTHENTICATION CHECK ===
+            // Redirect if already logged in
+            if (authManager && authManager.isLoggedIn()) {
+                console.log('User already logged in, redirecting to marketplace...');
+                redirectAfterLogin();
+                return;
+            }
+            
+            // Check for return URL parameter
+            checkRedirect();
+            
+            // Initialize navigation
+            initNavigation();
+            
+            // Set up event listeners
+            setupEventListeners();
+        });
+
+        function initNavigation() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            // Add event listeners to navbar marketplace and events links
+            const marketplaceLink = document.getElementById('marketplaceLink');
+            const eventsLink = document.getElementById('eventsLink');
+            
+            if (marketplaceLink) {
+                marketplaceLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    handleNavbarLink('marketplace');
+                });
+            }
+            
+            if (eventsLink) {
+                eventsLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    handleNavbarLink('events');
+                });
+            }
+        }
+
+        function checkRedirect() {
+            // Check if user was redirected here for a specific action
+            const urlParams = new URLSearchParams(window.location.search);
+            const returnUrl = urlParams.get('return');
+            const action = urlParams.get('action');
+            
+            if (returnUrl) {
+                console.log('Redirect URL detected:', returnUrl);
+                // You can show a message or handle the redirect context
+            }
+            
+            if (action) {
+                console.log('Action detected:', action);
+            }
+        }
+
+        function setupEventListeners() {
+            // Regular login form
+            const loginForm = document.getElementById('loginForm');
+            const loginButton = document.getElementById('loginButton');
+            
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await handleLogin();
+            });
+            
+            // Google login
+            const googleLoginButton = document.getElementById('googleLoginButton');
+            
+            googleLoginButton.addEventListener('click', async function() {
+                await handleGoogleLogin();
+            });
+            
+            // Admin login form
+            const adminLoginForm = document.getElementById('adminLoginForm');
+            const adminLoginButton = document.getElementById('adminLoginButton');
+            
+            adminLoginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await handleAdminLogin();
+            });
+            
+            // Forgot password form
+            const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+            const resetPasswordButton = document.getElementById('resetPasswordButton');
+            
+            forgotPasswordForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await handleForgotPassword();
+            });
+        }
+
+        async function handleLogin() {
+            loginUI.clearAlerts();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                loginUI.showAlert('Please enter both email and password.');
+                return;
+            }
+
+            const button = document.getElementById('loginButton');
+            loginUI.setButtonLoading(button, true);
+
+            try {
+                const result = await authManager.login(email, password);
+                
+                if (result.success) {
+                    loginUI.showAlert('Login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        redirectAfterLogin();
+                    }, 1500);
+                } else {
+                    loginUI.showAlert(result.error);
+                    loginUI.setButtonLoading(button, false);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                loginUI.showAlert('An unexpected error occurred. Please try again.');
+                loginUI.setButtonLoading(button, false);
+            }
+        }
+
+        async function handleGoogleLogin() {
+            loginUI.clearAlerts();
+            
+            const button = document.getElementById('googleLoginButton');
+            loginUI.setGoogleButtonLoading(button, true);
+
+            try {
+                const result = await authManager.loginWithGoogle();
+                
+                if (result.success) {
+                    loginUI.showAlert('Google authentication successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        redirectAfterLogin();
+                    }, 1500);
+                } else {
+                    loginUI.showAlert(result.error);
+                    loginUI.setGoogleButtonLoading(button, false);
+                }
+            } catch (error) {
+                console.error('Google login error:', error);
+                loginUI.showAlert('An unexpected error occurred during Google login.');
+                loginUI.setGoogleButtonLoading(button, false);
+            }
+        }
+
+        async function handleAdminLogin() {
+            loginUI.clearAlerts();
+            
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (!username || !password) {
+                loginUI.showAlert('Please enter both username and password.');
+                return;
+            }
+
+            const button = document.getElementById('adminLoginButton');
+            loginUI.setAdminButtonLoading(button, true);
+
+            try {
+                const result = await authManager.adminLogin(username, password);
+                
+                if (result.success) {
+                    loginUI.showAlert('Admin login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'admin-dashboard.html';
+                    }, 1500);
+                } else {
+                    loginUI.showAlert(result.error);
+                    loginUI.setAdminButtonLoading(button, false);
+                }
+            } catch (error) {
+                console.error('Admin login error:', error);
+                loginUI.showAlert('An unexpected error occurred during admin login.');
+                loginUI.setAdminButtonLoading(button, false);
+            }
+        }
+
+        async function handleForgotPassword() {
+            loginUI.clearAlerts();
+            
+            const email = document.getElementById('resetEmail').value;
+            
+            if (!email) {
+                loginUI.showAlert('Please enter your email address.');
+                return;
+            }
+
+            const button = document.getElementById('resetPasswordButton');
+            loginUI.setResetButtonLoading(button, true);
+
+            try {
+                const result = await authManager.resetPassword(email);
+                
+                if (result.success) {
+                    loginUI.showAlert('Password reset email sent! Check your inbox.', 'success');
+                    setTimeout(() => {
+                        closeForgotPassword();
+                    }, 3000);
+                } else {
+                    loginUI.showAlert(result.error);
+                }
+                
+                loginUI.setResetButtonLoading(button, false);
+            } catch (error) {
+                console.error('Password reset error:', error);
+                loginUI.showAlert('An unexpected error occurred. Please try again.');
+                loginUI.setResetButtonLoading(button, false);
+            }
+        }
+
+        function redirectAfterLogin() {
+            // Check for return URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const returnUrl = urlParams.get('return');
+            
+            if (returnUrl) {
+                // Redirect back to the original page
+                window.location.href = decodeURIComponent(returnUrl);
+            } else {
+                // Default redirect to marketplace
+                window.location.href = 'marketplace.html';
+            }
+        }
+
+        function handleNavbarLink(linkType) {
+            // For marketplace/events links, redirect to login if not authenticated
+            if (!authManager.isLoggedIn()) {
+                const returnUrl = encodeURIComponent(window.location.href);
+                window.location.href = `login.html?return=${returnUrl}`;
+                return;
+            }
+            
+            // If logged in, proceed to the page
+            if (linkType === 'marketplace') {
+                window.location.href = 'marketplace.html';
+            } else if (linkType === 'events') {
+                window.location.href = 'events.html';
+            }
+        }
+
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'block';
+            loginUI.clearAlerts();
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'none';
+            document.getElementById('adminLoginForm').reset();
+            loginUI.clearAlerts();
+        }
+
+        function showForgotPassword() {
+            document.getElementById('forgotPasswordModal').style.display = 'block';
+            loginUI.clearAlerts();
+        }
+
+        function closeForgotPassword() {
+            document.getElementById('forgotPasswordModal').style.display = 'none';
+            document.getElementById('forgotPasswordForm').reset();
+            loginUI.clearAlerts();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const adminModal = document.getElementById('adminLoginModal');
+            const forgotModal = document.getElementById('forgotPasswordModal');
+            
+            if (event.target === adminModal) {
+                closeAdminLogin();
+            }
+            if (event.target === forgotModal) {
+                closeForgotPassword();
+            }
+        }
+    </script>
+</body>
+</html>

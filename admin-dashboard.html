@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mira-Bhayandar Heritage</title>
+    <meta name="description" content="Admin dashboard for managing Mira-Bhayandar Heritage platform">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Color Variables - Matching index.html */
+        :root {
+            --beige: #F7EDE2;
+            --coral: #FF8A65;
+            --light-brown: #D4B59A;
+            --dark-brown: #5A3928;
+            --white: #FFFFFF;
+            --soft-shadow: 0 4px 15px rgba(90, 57, 40, 0.08);
+            --hover-shadow: 0 8px 25px rgba(90, 57, 40, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-brown);
+            background-color: var(--beige);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-brown);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation - Fixed for two-line text */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--beige);
+            box-shadow: 0 2px 10px rgba(90, 57, 40, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h2 {
+            color: var(--dark-brown);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.2;
+            font-size: 1.4rem;
+            white-space: normal;
+            max-width: 180px;
+        }
+
+        .nav-logo h2::before {
+            content: "🏺";
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--coral);
+        }
+
+        .nav-auth, .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-brown);
+            transition: var(--transition);
+        }
+
+        /* Buttons */
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 138, 101, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #E57A5A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--light-brown);
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-brown);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 181, 154, 0.3);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 16px;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: rgba(255, 138, 101, 0.3);
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 12px;
+            box-shadow: var(--soft-shadow);
+            padding: 25px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .dashboard-card h3 {
+            font-size: 2.5rem;
+            color: var(--coral);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .dashboard-card p {
+            color: var(--dark-brown);
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            position: relative;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .dashboard-header h1 {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, var(--coral) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* Grid Layouts */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Tabs */
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 8px;
+            color: var(--dark-brown);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .tab-button:hover {
+            background: var(--light-brown);
+            color: var(--white);
+        }
+
+        .tab-button.active {
+            background: var(--coral);
+            color: var(--white);
+            border-color: var(--coral);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th, .table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 181, 154, 0.3);
+        }
+
+        .table th {
+            background-color: rgba(212, 181, 154, 0.1);
+            font-weight: 600;
+            color: var(--dark-brown);
+        }
+
+        .table tr:hover {
+            background-color: rgba(212, 181, 154, 0.05);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #FFC107;
+        }
+
+        .status-inactive {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #F44336;
+        }
+
+        /* Forms */
+        .form-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(212, 181, 154, 0.3);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(212, 181, 154, 0.5);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.1);
+            outline: none;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-brown);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            border-top: 1px solid rgba(212, 181, 154, 0.5);
+            padding: 70px 0 30px;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3, .footer-section h4 {
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--dark-brown);
+        }
+
+        .footer-section h3::after, .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--coral);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--coral);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 50%;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--dark-brown);
+        }
+
+        .social-links a:hover {
+            background: var(--coral);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 181, 154, 0.5);
+            text-align: center;
+            color: var(--dark-brown);
+        }
+
+        /* Decorative Elements */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 138, 101, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            right: 10%;
+        }
+
+        .pattern-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 25% 25%, var(--coral) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, var(--light-brown) 2px, transparent 2px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .justify-center { justify-content: center; }
+        .align-center { align-items: center; }
+        .d-flex { display: flex; }
+        .mb-30 { margin-bottom: 30px; }
+        .mt-30 { margin-top: 30px; }
+        .mt-10 { margin-top: 10px; }
+        .text-muted { opacity: 0.7; }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--coral);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            z-index: 10000;
+            transition: var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-menu {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--beige);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(90, 57, 40, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Soft decorative elements -->
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+    <div class="pattern-bg"></div>
+
+    <!-- Enhanced Navigation with two-line logo -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Mira-Bhayandar<br>Heritage</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="admin-dashboard.html" class="nav-link active">Admin Dashboard</a>
+                    <div class="nav-user" id="navUser">
+                        <span id="userName">Admin User</span>
+                        <button class="btn-secondary" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="main-content">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage the Mira-Bhayandar Heritage platform</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3 id="totalUsers">125</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3 id="totalArtisans">42</h3>
+                    <p>Artisans</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3 id="totalProducts">187</h3>
+                    <p>Products</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3 id="totalOrders">63</h3>
+                    <p>Orders</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3 id="totalRevenue">₹2.8L</h3>
+                    <p>Revenue</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3 id="pendingOrders">12</h3>
+                    <p>Pending Orders</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="card">
+                    <h3>Platform Growth</h3>
+                    <canvas id="growthChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Revenue Analytics</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-button active" onclick="openTab('users')">Users</button>
+                <button class="tab-button" onclick="openTab('artisans')">Artisans</button>
+                <button class="tab-button" onclick="openTab('products')">Products</button>
+                <button class="tab-button" onclick="openTab('events')">Events</button>
+                <button class="tab-button" onclick="openTab('orders')">Orders</button>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="usersTab" class="tab-content active">
+                <div class="card">
+                    <h3>User Management</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Joined</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <!-- Users will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisans Tab -->
+            <div id="artisansTab" class="tab-content">
+                <div class="card">
+                    <h3>Artisan Management</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Craft Type</th>
+                                    <th>Rating</th>
+                                    <th>Products</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="artisansTable">
+                                <!-- Artisans will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="productsTab" class="tab-content">
+                <div class="card">
+                    <h3>Product Management</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Artisan</th>
+                                    <th>Price</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable">
+                                <!-- Products will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Tab -->
+            <div id="eventsTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Event Management</h3>
+                        <button class="btn-primary" onclick="showAddEventForm()">Add New Event</button>
+                    </div>
+                    
+                    <!-- Add Event Form -->
+                    <div id="addEventForm" class="form-section" style="display: none;">
+                        <form id="eventForm" onsubmit="handleEventSubmit(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventTitle">Event Title</label>
+                                    <input type="text" id="eventTitle" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventType">Event Type</label>
+                                    <select id="eventType" class="form-control" required>
+                                        <option value="workshop">Workshop</option>
+                                        <option value="exhibition">Exhibition</option>
+                                        <option value="festival">Cultural Festival</option>
+                                        <option value="training">Training Program</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventDate">Date & Time</label>
+                                    <input type="datetime-local" id="eventDate" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventLocation">Location</label>
+                                    <input type="text" id="eventLocation" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventDescription">Description</label>
+                                <textarea id="eventDescription" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventCapacity">Capacity</label>
+                                    <input type="number" id="eventCapacity" class="form-control" placeholder="Leave empty for unlimited">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventFee">Fee (₹)</label>
+                                    <input type="number" id="eventFee" class="form-control" value="0" step="0.01">
+                                </div>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit" class="btn-primary">Save Event</button>
+                                <button type="button" class="btn-secondary" onclick="hideAddEventForm()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Participants</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsTable">
+                                <!-- Events will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="ordersTab" class="tab-content">
+                <div class="card">
+                    <h3>Order Management</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTable">
+                                <!-- Orders will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mira-Bhayandar Heritage</h3>
+                    <p>Preserving cultural heritage and empowering local artisans through digital innovation and community support.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Marketplace</a></li>
+                        <li><a href="events.html"><i class="fas fa-chevron-right"></i> Events</a></li>
+                        <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Get Involved</h4>
+                    <ul>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Join as Artisan</a></li>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Volunteer</a></li>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Partner With Us</a></li>
+                        <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Mira-Bhayandar Heritage Center<br>Near Bhayandar Station<br>Mira Road, Thane District</p>
+                    <p><i class="fas fa-phone"></i> +91 22 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@mirabhayandarheritage.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mira-Bhayandar Heritage. All rights reserved.</p>
+                <p class="text-muted">
+                    <a href="privacy.html">Privacy Policy</a> | 
+                    <a href="terms.html">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Your Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA64fz3DnTjWZpoAE0dCa8uhQWqhBs_9Rg",
+            authDomain: "mira-bhayandar-heritage.firebaseapp.com",
+            projectId: "mira-bhayandar-heritage",
+            storageBucket: "mira-bhayandar-heritage.firebasestorage.app",
+            messagingSenderId: "829253189414",
+            appId: "1:829253189414:web:3a05760d538a52d0778be7"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+
+    <script>
+        // Admin Dashboard functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Mira-Bhayandar Heritage - Admin Dashboard loaded');
+            
+            // Check if user is admin
+            checkAdminAccess();
+            
+            // Initialize navigation
+            initNavigation();
+            
+            // Initialize charts
+            initCharts();
+            
+            // Load dashboard data
+            loadDashboardData();
+            
+            // Add scroll effect to navbar
+            window.addEventListener('scroll', handleNavbarScroll);
+        });
+
+        function checkAdminAccess() {
+            const isAdmin = localStorage.getItem('isAdmin') === 'true';
+            if (!isAdmin) {
+                alert('Access denied. Please login as admin.');
+                window.location.href = 'login.html';
+                return;
+            }
+        }
+
+        function initNavigation() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        function openTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.getElementsByClassName('tab-button');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            
+            // Show the selected tab content and activate the button
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            // Load data for the selected tab
+            loadTabData(tabName);
+        }
+
+        async function loadDashboardData() {
+            try {
+                // Load users
+                const usersSnapshot = await db.collection('users').get();
+                const users = usersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                document.getElementById('totalUsers').textContent = users.length;
+                
+                // Load artisans
+                const artisans = users.filter(user => user.userType === 'artisan');
+                document.getElementById('totalArtisans').textContent = artisans.length;
+                
+                // Load products
+                const productsSnapshot = await db.collection('products').get();
+                const products = productsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                document.getElementById('totalProducts').textContent = products.length;
+                
+                // Load orders
+                const ordersSnapshot = await db.collection('orders').get();
+                const orders = ordersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                document.getElementById('totalOrders').textContent = orders.length;
+                
+                // Calculate revenue
+                const revenue = orders.reduce((total, order) => total + (order.totalAmount || 0), 0);
+                document.getElementById('totalRevenue').textContent = `₹${(revenue / 1000).toFixed(1)}K`;
+                
+                // Calculate pending orders
+                const pendingOrders = orders.filter(order => order.status === 'pending').length;
+                document.getElementById('pendingOrders').textContent = pendingOrders;
+                
+                // Load initial tab data
+                loadTabData('users');
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                // Fallback to static data
+                loadStaticData();
+            }
+        }
+
+        async function loadTabData(tabName) {
+            try {
+                switch(tabName) {
+                    case 'users':
+                        await loadUsersData();
+                        break;
+                    case 'artisans':
+                        await loadArtisansData();
+                        break;
+                    case 'products':
+                        await loadProductsData();
+                        break;
+                    case 'events':
+                        await loadEventsData();
+                        break;
+                    case 'orders':
+                        await loadOrdersData();
+                        break;
+                }
+            } catch (error) {
+                console.error(`Error loading ${tabName} data:`, error);
+                // Fallback to static data
+                loadStaticTabData(tabName);
+            }
+        }
+
+        async function loadUsersData() {
+            const usersSnapshot = await db.collection('users').get();
+            const users = usersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            const usersTable = document.getElementById('usersTable');
+            usersTable.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.name || 'N/A'}</td>
+                    <td>${user.email || 'N/A'}</td>
+                    <td>${user.userType || 'customer'}</td>
+                    <td>${user.createdAt ? new Date(user.createdAt.seconds * 1000).toLocaleDateString() : 'N/A'}</td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td>
+                        <button class="btn-secondary btn-small" onclick="editUser('${user.id}')">Edit</button>
+                        <button class="btn-secondary btn-small" onclick="viewUser('${user.id}')">View</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadArtisansData() {
+            const usersSnapshot = await db.collection('users').where('userType', '==', 'artisan').get();
+            const artisans = usersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            const artisansTable = document.getElementById('artisansTable');
+            artisansTable.innerHTML = artisans.map(artisan => `
+                <tr>
+                    <td>${artisan.name || 'N/A'}</td>
+                    <td>${artisan.craftType || 'N/A'}</td>
+                    <td>${artisan.rating || '4.5'} ★</td>
+                    <td>${artisan.productCount || '0'}</td>
+                    <td><span class="status-badge ${artisan.isVerified ? 'status-active' : 'status-pending'}">${artisan.isVerified ? 'Verified' : 'Pending'}</span></td>
+                    <td>
+                        <button class="btn-secondary btn-small" onclick="editArtisan('${artisan.id}')">Edit</button>
+                        <button class="btn-secondary btn-small" onclick="viewArtisan('${artisan.id}')">View</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadProductsData() {
+            const productsSnapshot = await db.collection('products').get();
+            const products = productsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            const productsTable = document.getElementById('productsTable');
+            productsTable.innerHTML = products.map(product => `
+                <tr>
+                    <td><img src="${product.imageUrl || 'https://via.placeholder.com/50'}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;"></td>
+                    <td>${product.name || 'N/A'}</td>
+                    <td>${product.artisanName || 'N/A'}</td>
+                    <td>₹${product.price || '0'}</td>
+                    <td>${product.category || 'N/A'}</td>
+                    <td><span class="status-badge ${product.isActive ? 'status-active' : 'status-inactive'}">${product.isActive ? 'Active' : 'Inactive'}</span></td>
+                    <td>
+                        <button class="btn-secondary btn-small" onclick="editProduct('${product.id}')">Edit</button>
+                        <button class="btn-secondary btn-small" onclick="viewProduct('${product.id}')">View</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadEventsData() {
+            const eventsSnapshot = await db.collection('events').get();
+            const events = eventsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            const eventsTable = document.getElementById('eventsTable');
+            eventsTable.innerHTML = events.map(event => {
+                const eventDate = event.date ? new Date(event.date.seconds * 1000) : new Date();
+                const isUpcoming = eventDate > new Date();
+                
+                return `
+                <tr>
+                    <td>${event.title || 'N/A'}</td>
+                    <td>${event.type || 'N/A'}</td>
+                    <td>${eventDate.toLocaleDateString()}</td>
+                    <td>${event.location || 'N/A'}</td>
+                    <td>${event.participants || '0'}/${event.capacity || 'Unlimited'}</td>
+                    <td><span class="status-badge ${isUpcoming ? 'status-pending' : 'status-active'}">${isUpcoming ? 'Upcoming' : 'Completed'}</span></td>
+                    <td>
+                        <button class="btn-secondary btn-small" onclick="editEvent('${event.id}')">Edit</button>
+                        <button class="btn-secondary btn-small" onclick="viewEvent('${event.id}')">View</button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        async function loadOrdersData() {
+            const ordersSnapshot = await db.collection('orders').get();
+            const orders = ordersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            const ordersTable = document.getElementById('ordersTable');
+            ordersTable.innerHTML = orders.map(order => `
+                <tr>
+                    <td>#${order.id.substring(0, 8)}</td>
+                    <td>${order.customerName || 'N/A'}</td>
+                    <td>${order.productName || 'N/A'}</td>
+                    <td>₹${order.totalAmount || '0'}</td>
+                    <td>${order.createdAt ? new Date(order.createdAt.seconds * 1000).toLocaleDateString() : 'N/A'}</td>
+                    <td><span class="status-badge ${getOrderStatusClass(order.status)}">${order.status || 'Pending'}</span></td>
+                    <td>
+                        <button class="btn-secondary btn-small" onclick="viewOrder('${order.id}')">View</button>
+                        <button class="btn-secondary btn-small" onclick="downloadInvoice('${order.id}')">Invoice</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getOrderStatusClass(status) {
+            switch(status) {
+                case 'completed': return 'status-active';
+                case 'shipped': return 'status-pending';
+                case 'processing': return 'status-pending';
+                default: return 'status-pending';
+            }
+        }
+
+        function showAddEventForm() {
+            document.getElementById('addEventForm').style.display = 'block';
+        }
+
+        function hideAddEventForm() {
+            document.getElementById('addEventForm').style.display = 'none';
+            document.getElementById('eventForm').reset();
+        }
+
+        async function handleEventSubmit(event) {
+            event.preventDefault();
+            
+            const eventData = {
+                title: document.getElementById('eventTitle').value,
+                type: document.getElementById('eventType').value,
+                date: new Date(document.getElementById('eventDate').value),
+                location: document.getElementById('eventLocation').value,
+                description: document.getElementById('eventDescription').value,
+                capacity: document.getElementById('eventCapacity').value || 0,
+                fee: parseFloat(document.getElementById('eventFee').value) || 0,
+                createdAt: new Date(),
+                isActive: true
+            };
+            
+            try {
+                await db.collection('events').add(eventData);
+                alert('Event created successfully!');
+                hideAddEventForm();
+                loadEventsData();
+            } catch (error) {
+                console.error('Error creating event:', error);
+                alert('Error creating event. Please try again.');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isAdmin');
+            localStorage.removeItem('userType');
+            localStorage.removeItem('userLoggedIn');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userEmail');
+            
+            if (auth.currentUser) {
+                auth.signOut();
+            }
+            
+            window.location.href = 'index.html';
+        }
+
+        function initCharts() {
+            // Growth Chart
+            const growthCtx = document.getElementById('growthChart').getContext('2d');
+            const growthChart = new Chart(growthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+                    datasets: [{
+                        label: 'Users',
+                        data: [45, 52, 60, 68, 75, 82, 90, 98, 110, 125],
+                        borderColor: '#FF8A65',
+                        backgroundColor: 'rgba(255, 138, 101, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Artisans',
+                        data: [15, 18, 22, 25, 28, 30, 33, 36, 39, 42],
+                        borderColor: '#D4B59A',
+                        backgroundColor: 'rgba(212, 181, 154, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            const revenueChart = new Chart(revenueCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+                    datasets: [{
+                        label: 'Revenue (₹)',
+                        data: [15000, 22000, 18000, 25000, 30000, 35000, 42000, 38000, 45000, 52000],
+                        backgroundColor: '#FF8A65',
+                        borderColor: '#E57A5A',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Fallback functions for static data
+        function loadStaticData() {
+            document.getElementById('totalUsers').textContent = '125';
+            document.getElementById('totalArtisans').textContent = '42';
+            document.getElementById('totalProducts').textContent = '187';
+            document.getElementById('totalOrders').textContent = '63';
+            document.getElementById('totalRevenue').textContent = '₹2.8L';
+            document.getElementById('pendingOrders').textContent = '12';
+        }
+
+        function loadStaticTabData(tabName) {
+            const staticData = {
+                users: [
+                    { name: 'Priya Sharma', email: 'priya.sharma@example.com', userType: 'Customer', joined: '2023-08-15' },
+                    { name: 'Rajesh Kumar', email: 'rajesh.kumar@example.com', userType: 'Artisan', joined: '2023-07-22' },
+                    { name: 'Anjali Mehta', email: 'anjali.mehta@example.com', userType: 'Volunteer', joined: '2023-09-05' }
+                ],
+                artisans: [
+                    { name: 'Priya Patel', craftType: 'Textile Weaver', rating: '4.8', products: '23' },
+                    { name: 'Sunil Kumar', craftType: 'Wood Carver', rating: '4.9', products: '18' },
+                    { name: 'Rajesh Sharma', craftType: 'Pottery Artist', rating: '4.7', products: '15' }
+                ],
+                products: [
+                    { name: 'Handwoven Shawl', artisan: 'Priya Patel', price: '2,500', category: 'Textiles' },
+                    { name: 'Wooden Sculpture', artisan: 'Sunil Kumar', price: '3,800', category: 'Woodwork' },
+                    { name: 'Traditional Clay Pot', artisan: 'Rajesh Sharma', price: '1,200', category: 'Pottery' }
+                ],
+                events: [
+                    { title: 'Textile Weaving Demo', type: 'Workshop', date: '2023-10-22', location: 'Community Hall, Bhayandar', participants: '35/50' },
+                    { title: 'Pottery Workshop', type: 'Workshop', date: '2023-10-15', location: 'Heritage Center, Mira Road', participants: '42/40' }
+                ],
+                orders: [
+                    { id: 'MBH-00123', customer: 'Priya Sharma', product: 'Handwoven Shawl', amount: '2,500', date: '2023-10-10', status: 'Completed' },
+                    { id: 'MBH-00124', customer: 'Sunil Patel', product: 'Wooden Sculpture', amount: '3,800', date: '2023-10-12', status: 'Processing' }
+                ]
+            };
+
+            const tableId = tabName + 'Table';
+            const table = document.getElementById(tableId);
+            
+            if (table && staticData[tabName]) {
+                table.innerHTML = staticData[tabName].map(item => {
+                    if (tabName === 'users') {
+                        return `
+                            <tr>
+                                <td>${item.name}</td>
+                                <td>${item.email}</td>
+                                <td>${item.userType}</td>
+                                <td>${item.joined}</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>
+                                    <button class="btn-secondary btn-small">Edit</button>
+                                    <button class="btn-secondary btn-small">View</button>
+                                </td>
+                            </tr>
+                        `;
+                    } else if (tabName === 'artisans') {
+                        return `
+                            <tr>
+                                <td>${item.name}</td>
+                                <td>${item.craftType}</td>
+                                <td>${item.rating} ★</td>
+                                <td>${item.products}</td>
+                                <td><span class="status-badge status-active">Verified</span></td>
+                                <td>
+                                    <button class="btn-secondary btn-small">Edit</button>
+                                    <button class="btn-secondary btn-small">View</button>
+                                </td>
+                            </tr>
+                        `;
+                    } else if (tabName === 'products') {
+                        return `
+                            <tr>
+                                <td><img src="https://via.placeholder.com/50" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;"></td>
+                                <td>${item.name}</td>
+                                <td>${item.artisan}</td>
+                                <td>₹${item.price}</td>
+                                <td>${item.category}</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>
+                                    <button class="btn-secondary btn-small">Edit</button>
+                                    <button class="btn-secondary btn-small">View</button>
+                                </td>
+                            </tr>
+                        `;
+                    } else if (tabName === 'events') {
+                        return `
+                            <tr>
+                                <td>${item.title}</td>
+                                <td>${item.type}</td>
+                                <td>${item.date}</td>
+                                <td>${item.location}</td>
+                                <td>${item.participants}</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>
+                                    <button class="btn-secondary btn-small">Edit</button>
+                                    <button class="btn-secondary btn-small">View</button>
+                                </td>
+                            </tr>
+                        `;
+                    } else if (tabName === 'orders') {
+                        return `
+                            <tr>
+                                <td>#${item.id}</td>
+                                <td>${item.customer}</td>
+                                <td>${item.product}</td>
+                                <td>₹${item.amount}</td>
+                                <td>${item.date}</td>
+                                <td><span class="status-badge status-active">${item.status}</span></td>
+                                <td>
+                                    <button class="btn-secondary btn-small">View</button>
+                                    <button class="btn-secondary btn-small">Invoice</button>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                }).join('');
+            }
+        }
+
+        // Action functions (to be implemented)
+        function editUser(userId) {
+            alert('Edit user: ' + userId);
+            // Implement edit user functionality
+        }
+
+        function viewUser(userId) {
+            alert('View user: ' + userId);
+            // Implement view user functionality
+        }
+
+        function editArtisan(artisanId) {
+            alert('Edit artisan: ' + artisanId);
+            // Implement edit artisan functionality
+        }
+
+        function viewArtisan(artisanId) {
+            alert('View artisan: ' + artisanId);
+            // Implement view artisan functionality
+        }
+
+        function editProduct(productId) {
+            alert('Edit product: ' + productId);
+            // Implement edit product functionality
+        }
+
+        function viewProduct(productId) {
+            alert('View product: ' + productId);
+            // Implement view product functionality
+        }
+
+        function editEvent(eventId) {
+            alert('Edit event: ' + eventId);
+            // Implement edit event functionality
+        }
+
+        function viewEvent(eventId) {
+            alert('View event: ' + eventId);
+            // Implement view event functionality
+        }
+
+        function viewOrder(orderId) {
+            alert('View order: ' + orderId);
+            // Implement view order functionality
+        }
+
+        function downloadInvoice(orderId) {
+            alert('Download invoice for order: ' + orderId);
+            // Implement download invoice functionality
+        }
+    </script>
+</body>
+</html>

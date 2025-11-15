@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Impact - Mira-Bhayandar Heritage</title>
+    <meta name="description" content="Discover the positive impact of Mira-Bhayandar Heritage on local artisans, cultural preservation, and community development.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Variables */
+        :root {
+            --beige: #F7EDE2;
+            --coral: #FF8A65;
+            --light-brown: #D4B59A;
+            --dark-brown: #5A3928;
+            --white: #FFFFFF;
+            --soft-shadow: 0 4px 15px rgba(90, 57, 40, 0.08);
+            --hover-shadow: 0 8px 25px rgba(90, 57, 40, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-brown);
+            background-color: var(--beige);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-brown);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--beige);
+            box-shadow: 0 2px 10px rgba(90, 57, 40, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h2 {
+            color: var(--dark-brown);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.2;
+            font-size: 1.4rem;
+            white-space: normal;
+            max-width: 180px;
+        }
+
+        .nav-logo h2::before {
+            content: "🏺";
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--coral);
+        }
+
+        .nav-auth, .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-brown);
+            transition: var(--transition);
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(90, 57, 40, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(90, 57, 40, 0.2);
+            width: 90%;
+            max-width: 450px;
+            padding: 40px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+        }
+
+        .modal-header p {
+            color: var(--dark-brown);
+            opacity: 0.7;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--dark-brown);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--coral);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-brown);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--light-brown);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.1);
+            outline: none;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form-footer p {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .form-footer a {
+            color: var(--coral);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .impact-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-hero-content h1 {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, var(--coral) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .impact-hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 138, 101, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #E57A5A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--light-brown);
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-brown);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 181, 154, 0.3);
+        }
+
+        /* Impact Overview */
+        .impact-overview {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: var(--beige);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--coral);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--coral);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+            font-weight: 500;
+        }
+
+        /* Horizontal Cards for Products and Events */
+        .horizontal-cards {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .horizontal-card {
+            flex: 1;
+            min-width: 300px;
+            background: var(--beige);
+            border-radius: 16px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+        }
+
+        .horizontal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .horizontal-card .stat-icon {
+            margin-bottom: 25px;
+        }
+
+        .horizontal-card .stat-number {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .horizontal-card .stat-label {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Impact Sections */
+        .impact-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--coral);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        /* Impact Cards */
+        .impact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .impact-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+        }
+
+        .impact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .impact-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .impact-card-content {
+            padding: 30px;
+        }
+
+        .impact-card-category {
+            color: var(--coral);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Progress Bars */
+        .progress-section {
+            background: var(--white);
+            padding: 80px 0;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .progress-card {
+            background: var(--beige);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .progress-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .progress-percentage {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--coral);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--light-brown);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--coral);
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--dark-brown);
+            opacity: 0.8;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 80px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--soft-shadow);
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--light-brown);
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            opacity: 0.3;
+        }
+
+        .testimonial-content {
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-role {
+            color: var(--coral);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            border-top: 1px solid rgba(212, 181, 154, 0.5);
+            padding: 70px 0 30px;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3, .footer-section h4 {
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--dark-brown);
+        }
+
+        .footer-section h3::after, .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--coral);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--coral);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 50%;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--dark-brown);
+        }
+
+        .social-links a:hover {
+            background: var(--coral);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 181, 154, 0.5);
+            text-align: center;
+            color: var(--dark-brown);
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .justify-center { justify-content: center; }
+        .align-center { align-items: center; }
+        .d-flex { display: flex; }
+        .mb-30 { margin-bottom: 30px; }
+        .mt-30 { margin-top: 30px; }
+        .mt-10 { margin-top: 10px; }
+        .text-muted { opacity: 0.7; }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--coral);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            z-index: 10000;
+            transition: var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-menu {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--beige);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(90, 57, 40, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .horizontal-cards {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .impact-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-card {
+                padding: 30px 20px;
+            }
+            
+            .horizontal-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Mira-Bhayandar<br>Heritage</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link active">About</a>
+                    <a href="marketplace.html" class="nav-link" id="marketplaceLink">Marketplace</a>
+                    <a href="events.html" class="nav-link" id="eventsLink">Events</a>
+                    <a href="impact.html" class="nav-link">Impact</a>
+                    <a href="get-involved.html" class="nav-link">Get Involved</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    
+                    <!-- AUTH SECTION - This will be dynamically updated -->
+                    <div class="nav-auth" id="navAuth">
+                        <a href="login.html" class="nav-link">Login</a>
+                        <a href="register.html" class="btn-primary">Register</a>
+                    </div>
+                    <div class="nav-user" id="navUser" style="display: none;">
+                        <span id="userName"></span>
+                        <button class="btn-secondary" onclick="globalAuth.logout()">Logout</button>
+                    </div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    </nav>
+
+    <!-- Impact Hero Section -->
+    <section class="impact-hero" id="main-content">
+        <div class="container">
+            <div class="impact-hero-content">
+                <h1>Our Impact</h1>
+                <p>Discover how Mira-Bhayandar Heritage is transforming lives, preserving cultural traditions, and building sustainable communities through our initiatives.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToStats()">
+                        <i class="fas fa-chart-line"></i> View Impact Stats
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='get-involved.html'">
+                        <i class="fas fa-hands-helping"></i> Support Our Mission
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Overview -->
+    <section class="impact-overview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Impact at a Glance</h2>
+                <p>Measuring our progress in preserving heritage and empowering communities</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" id="artisansCount">68</div>
+                    <div class="stat-label">Artisans Empowered</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-number">₹8.2L+</div>
+                    <div class="stat-label">Revenue Generated</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <div class="stat-number">1,250+</div>
+                    <div class="stat-label">Workshop Participants</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">Communities Reached</div>
+                </div>
+            </div>
+            
+            <!-- Horizontal Cards for Products and Events -->
+            <div class="horizontal-cards">
+                <div class="horizontal-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="stat-number">350+</div>
+                    <div class="stat-label">Products Created</div>
+                    <button class="btn-primary" onclick="handleCTAClick('marketplace')">
+                        <i class="fas fa-shopping-bag"></i> Explore Marketplace
+                    </button>
+                </div>
+                
+                <div class="horizontal-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-number">32</div>
+                    <div class="stat-label">Events Hosted</div>
+                    <button class="btn-primary" onclick="handleCTAClick('events')">
+                        <i class="fas fa-calendar-check"></i> See All Events
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Economic Impact -->
+    <section class="impact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Economic Empowerment</h2>
+                <p>Creating sustainable livelihoods through traditional crafts</p>
+            </div>
+            
+            <div class="impact-cards">
+                <div class="impact-card">
+                    <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Artisan Income" class="impact-card-image">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Income Growth</div>
+                        <h3>300% Average Income Increase</h3>
+                        <p>Artisans in our program have seen their monthly income grow from an average of ₹8,000 to ₹24,000 through better market access and fair pricing.</p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <img src="https://images.unsplash.com/photo-1556742393-37e77ca4c2a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Market Access" class="impact-card-image">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Market Reach</div>
+                        <h3>National & International Sales</h3>
+                        <p>Our artisans now reach customers across India and 8 other countries, with 45% of revenue coming from outside Maharashtra.</p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <img src="https://images.unsplash.com/photo-1576097449790-54f59cac86a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Skill Development" class="impact-card-image">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Skill Development</div>
+                        <h3>Master-Apprentice Program</h3>
+                        <p>15 young artisans trained under master craftspeople, ensuring traditional techniques are preserved for future generations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Progress Towards Goals</h2>
+                <p>Tracking our journey to preserve cultural heritage and empower communities</p>
+            </div>
+            
+            <div class="progress-grid">
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div class="progress-title">Artisan Empowerment</div>
+                        <div class="progress-percentage">85%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <div class="progress-label">
+                        <span>Target: 80 artisans</span>
+                        <span>68 empowered</span>
+                    </div>
+                </div>
+                
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div class="progress-title">Cultural Workshops</div>
+                        <div class="progress-percentage">75%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                    <div class="progress-label">
+                        <span>Target: 40 workshops</span>
+                        <span>30 completed</span>
+                    </div>
+                </div>
+                
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div class="progress-title">Revenue Generation</div>
+                        <div class="progress-percentage">68%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%"></div>
+                    </div>
+                    <div class="progress-label">
+                        <span>Target: ₹12L</span>
+                        <span>₹8.2L achieved</span>
+                    </div>
+                </div>
+                
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div class="progress-title">Youth Engagement</div>
+                        <div class="progress-percentage">60%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <div class="progress-label">
+                        <span>Target: 500 youth</span>
+                        <span>300 engaged</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Preservation -->
+    <section class="impact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cultural Preservation</h2>
+                <p>Reviving and preserving traditional crafts for future generations</p>
+            </div>
+            
+            <div class="impact-cards">
+                <div class="impact-card">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Documentation" class="impact-card-image">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Documentation</div>
+                        <h3>Preserving Traditional Techniques</h3>
+                        <p>We've documented 12 endangered craft techniques through video, photography, and written records, creating a digital archive for future generations.</p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <img src="https://images.unsplash.com/photo-1519751138087-5bf79df62d5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Workshops" class="impact-card-image">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Education</div>
+                        <h3>Intergenerational Knowledge Transfer</h3>
+                        <p>Our workshops have connected 15 master artisans with 120 young learners, ensuring skills are passed to the next generation.</p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cultural Events" class="impact-card-image">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Celebration</div>
+                        <h3>Cultural Festivals & Events</h3>
+                        <p>We've organized 8 major cultural events reaching over 5,000 attendees, celebrating the rich heritage of Mira-Bhayandar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Impact -->
+    <section class="progress-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Community Development</h2>
+                <p>Building stronger, more resilient communities through heritage preservation</p>
+            </div>
+            
+            <div class="impact-cards">
+                <div class="impact-card">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Women Empowerment</div>
+                        <h3>65% Women Artisans</h3>
+                        <p>Our program has particularly benefited women, with 44 female artisans achieving financial independence while preserving cultural traditions.</p>
+                        <div class="progress-bar mt-30">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Youth Engagement</div>
+                        <h3>Next Generation of Artisans</h3>
+                        <p>35 young people under 25 have joined our apprenticeship programs, reversing the trend of youth migration to cities.</p>
+                        <div class="progress-bar mt-30">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-card-content">
+                        <div class="impact-card-category">Community Spaces</div>
+                        <h3>Heritage Centers Established</h3>
+                        <p>We've established 3 community heritage centers serving as hubs for craft production, learning, and cultural exchange.</p>
+                        <div class="progress-bar mt-30">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Stories of Impact</h2>
+                <p>Hear from the artisans and community members whose lives have been transformed</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-content">Before joining Mira-Bhayandar Heritage, I struggled to find customers for my pottery. Now I have a steady income and can focus on perfecting my craft while preserving our traditional techniques.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Rajesh Sharma" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Rajesh Sharma</h4>
+                            <p class="author-role">Pottery Artisan</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-content">As a young person, I never thought I could make a living from traditional crafts. This initiative has shown me how to blend tradition with modern business practices.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Anjali Mehta" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Anjali Mehta</h4>
+                            <p class="author-role">Young Weaver</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-content">The workshops have brought our community together. Seeing our youth take interest in traditional crafts gives me hope that our heritage will continue for generations.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Mrs. Desai" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Mrs. Desai</h4>
+                            <p class="author-role">Community Elder</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Join Our Impact Journey</h2>
+                <p>Be part of preserving cultural heritage and creating sustainable livelihoods. Your support makes this impact possible.</p>
+                <div class="hero-buttons justify-center mt-30">
+                    <button class="btn-primary" onclick="window.location.href='get-involved.html'">
+                        <i class="fas fa-hands-helping"></i> Get Involved
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='donate.html'">
+                        <i class="fas fa-donate"></i> Make a Donation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mira-Bhayandar Heritage</h3>
+                    <p>Preserving cultural heritage and empowering local artisans through digital innovation and community support.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Marketplace</a></li>
+                        <li><a href="events.html"><i class="fas fa-chevron-right"></i> Events</a></li>
+                        <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Get Involved</h4>
+                    <ul>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Join as Artisan</a></li>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Volunteer</a></li>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Partner With Us</a></li>
+                        <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Mira-Bhayandar Heritage Center<br>Near Bhayandar Station<br>Mira Road, Thane District</p>
+                    <p><i class="fas fa-phone"></i> +91 22 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@mirabhayandarheritage.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mira-Bhayandar Heritage. All rights reserved.</p>
+                <p class="text-muted">
+                    <a href="privacy.html">Privacy Policy</a> | 
+                    <a href="terms.html">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <!-- ADD THIS LINE RIGHT HERE -->
+    <script src="global-auth.js"></script>
+
+    <script>
+        // Impact page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Mira-Bhayandar Heritage - Impact Page loaded');
+            
+            // Initialize navigation
+            initNavigation();
+            
+            // Add scroll effect to navbar
+            window.addEventListener('scroll', handleNavbarScroll);
+            
+            // Initialize counter animations
+            initCounters();
+            
+            // Initialize progress bar animations
+            initProgressBars();
+        });
+
+        function initNavigation() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        function handleCTAClick(action) {
+            const user = authManager.getCurrentUser();
+            
+            if ((action === 'marketplace' || action === 'events') && !user) {
+                // Redirect to login page
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Redirect based on action
+            switch(action) {
+                case 'marketplace':
+                    window.location.href = 'marketplace.html';
+                    break;
+                case 'events':
+                    window.location.href = 'events.html';
+                    break;
+            }
+        }
+
+        function logout() {
+            authManager.logout();
+        }
+
+        function initCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                let count = 0;
+                
+                const updateCount = () => {
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        count += increment;
+                        counter.textContent = Math.ceil(count);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                // Start counter when element is in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+        }
+
+        function initProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            progressBars.forEach(bar => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const width = bar.style.width;
+                            bar.style.width = '0%';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 100);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(bar);
+            });
+        }
+
+        function scrollToStats() {
+            document.querySelector('.impact-overview').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - Mira-Bhayandar Heritage</title>
+    <meta name="description" content="Discover authentic handcrafted products from local artisans. Support traditional crafts and heritage preservation.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Variables */
+        :root {
+            --beige: #F7EDE2;
+            --coral: #FF8A65;
+            --light-brown: #D4B59A;
+            --dark-brown: #5A3928;
+            --white: #FFFFFF;
+            --soft-shadow: 0 4px 15px rgba(90, 57, 40, 0.08);
+            --hover-shadow: 0 8px 25px rgba(90, 57, 40, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-brown);
+            background-color: var(--beige);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-brown);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--beige);
+            box-shadow: 0 2px 10px rgba(90, 57, 40, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h2 {
+            color: var(--dark-brown);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.2;
+            font-size: 1.4rem;
+            white-space: normal;
+            max-width: 180px;
+        }
+
+        .nav-logo h2::before {
+            content: "🏺";
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--coral);
+        }
+
+        .nav-auth, .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-brown);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .marketplace-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .marketplace-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marketplace-hero-content h1 {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, var(--coral) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .marketplace-hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 138, 101, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #E57A5A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--light-brown);
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-brown);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 181, 154, 0.3);
+        }
+
+        /* Marketplace Section */
+        .marketplace-section {
+            padding: 80px 0;
+            width: 100%;
+        }
+
+        .marketplace-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Filter Sidebar */
+        .filter-sidebar {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--soft-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .filter-header h3 {
+            margin-bottom: 0;
+        }
+
+        .clear-filters {
+            background: none;
+            border: none;
+            color: var(--coral);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--coral);
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .price-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .price-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 2px solid var(--light-brown);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Marketplace Header */
+        .marketplace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sort-select {
+            padding: 8px 12px;
+            border: 2px solid var(--light-brown);
+            border-radius: 8px;
+            background: var(--white);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 16px;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: rgba(255, 138, 101, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--coral);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-image {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: var(--coral);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-artisan {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: var(--dark-brown);
+            opacity: 0.8;
+        }
+
+        .product-artisan img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .product-description {
+            color: var(--dark-brown);
+            opacity: 0.8;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 181, 154, 0.3);
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--coral);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--dark-brown);
+        }
+
+        .product-rating i {
+            color: #FFC107;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-cart {
+            flex: 1;
+            padding: 10px;
+            background: var(--coral);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cart:hover {
+            background: #E57A5A;
+            transform: translateY(-2px);
+        }
+
+        .btn-wishlist {
+            padding: 10px 12px;
+            background: transparent;
+            border: 2px solid var(--light-brown);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-brown);
+        }
+
+        .btn-wishlist:hover {
+            border-color: var(--coral);
+            color: var(--coral);
+        }
+
+        /* Featured Products */
+        .featured-products {
+            margin-bottom: 60px;
+        }
+
+        .featured-product {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            margin-bottom: 30px;
+        }
+
+        .featured-product-image {
+            position: relative;
+            height: 400px;
+        }
+
+        .featured-product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-product-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            background: var(--coral);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* Cart Badge */
+        .cart-badge {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--coral);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--beige) 0%, var(--light-brown) 100%);
+            border-top: 1px solid rgba(212, 181, 154, 0.5);
+            padding: 70px 0 30px;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3, .footer-section h4 {
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--dark-brown);
+        }
+
+        .footer-section h3::after, .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--coral);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--coral);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 1px solid rgba(212, 181, 154, 0.3);
+            border-radius: 50%;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--dark-brown);
+        }
+
+        .social-links a:hover {
+            background: var(--coral);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 181, 154, 0.5);
+            text-align: center;
+            color: var(--dark-brown);
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .justify-center { justify-content: center; }
+        .align-center { align-items: center; }
+        .d-flex { display: flex; }
+        .mb-30 { margin-bottom: 30px; }
+        .mt-30 { margin-top: 30px; }
+        .mt-10 { margin-top: 10px; }
+        .text-muted { opacity: 0.7; }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--coral);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            z-index: 10000;
+            transition: var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* No Results Message */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--light-brown);
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-menu {
+                gap: 20px;
+            }
+            
+            .marketplace-container {
+                grid-template-columns: 250px 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--beige);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(90, 57, 40, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .marketplace-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-sidebar {
+                position: static;
+            }
+            
+            .featured-product {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-product-image {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .marketplace-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sort-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .filter-sidebar {
+                padding: 20px;
+            }
+            
+            .product-info {
+                padding: 20px;
+            }
+            
+            .featured-product-content {
+                padding: 25px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Mira-Bhayandar<br>Heritage</h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="marketplace.html" class="nav-link">Marketplace</a>
+                    <a href="events.html" class="nav-link">Events</a>
+                    <a href="impact.html" class="nav-link">Impact</a>
+                    <a href="get-involved.html" class="nav-link">Get Involved</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    
+                    <!-- AUTH SECTION - This will be dynamically updated -->
+                    <div class="nav-auth" id="navAuth">
+                        <a href="login.html" class="nav-link">Login</a>
+                        <a href="register.html" class="btn-primary">Register</a>
+                    </div>
+                    <div class="nav-user" id="navUser" style="display: none;">
+                        <span id="userName">User</span>
+                        <button class="btn-secondary" onclick="globalAuth.logout()">Logout</button>
+                    </div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Marketplace Hero Section -->
+    <section class="marketplace-hero" id="main-content">
+        <div class="container">
+            <div class="marketplace-hero-content">
+                <h1>Handcrafted Heritage Marketplace</h1>
+                <p>Discover authentic traditional crafts and support local artisans from Mira-Bhayandar. Each product tells a story of cultural heritage and skilled craftsmanship.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToProducts()">
+                        <i class="fas fa-shopping-bag"></i> Shop Now
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='#featured'">
+                        <i class="fas fa-star"></i> Featured Products
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section class="marketplace-section">
+        <div class="container">
+            <div class="marketplace-container">
+                <!-- Filter Sidebar -->
+                <aside class="filter-sidebar">
+                    <div class="filter-header">
+                        <h3>Filters</h3>
+                        <button class="clear-filters" onclick="clearFilters()">Clear All</button>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="pottery" checked>
+                                <label for="pottery">Pottery & Ceramics</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="textiles" checked>
+                                <label for="textiles">Textiles & Weaving</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="woodwork" checked>
+                                <label for="woodwork">Woodwork & Carving</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="jewelry" checked>
+                                <label for="jewelry">Jewelry & Metalwork</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="paintings" checked>
+                                <label for="paintings">Paintings & Art</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="price-filter">
+                            <div class="price-inputs">
+                                <input type="number" class="price-input" id="minPrice" placeholder="Min" min="0">
+                                <span>-</span>
+                                <input type="number" class="price-input" id="maxPrice" placeholder="Max" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Artisan Filter -->
+                    <div class="filter-group">
+                        <h4>Artisan</h4>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="priya-patel" checked>
+                                <label for="priya-patel">Priya Patel</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="sunil-kumar" checked>
+                                <label for="sunil-kumar">Sunil Kumar</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="rajesh-sharma" checked>
+                                <label for="rajesh-sharma">Rajesh Sharma</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="meena-joshi" checked>
+                                <label for="meena-joshi">Meena Joshi</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div class="filter-group">
+                        <h4>Rating</h4>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="rating-5" checked>
+                                <label for="rating-5">
+                                    <span class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="rating-4" checked>
+                                <label for="rating-4">
+                                    <span class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i> & above
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="rating-3" checked>
+                                <label for="rating-3">
+                                    <span class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i> & above
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Marketplace Content -->
+                <main class="marketplace-content">
+                    <div class="marketplace-header">
+                        <h2>All Products <span class="text-muted" id="productCount">(24 products)</span></h2>
+                        <div class="sort-options">
+                            <span>Sort by:</span>
+                            <select class="sort-select" onchange="sortProducts(this.value)">
+                                <option value="featured">Featured</option>
+                                <option value="newest">Newest</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Featured Products -->
+                    <div class="featured-products" id="featured">
+                        <h3 class="mb-30">Featured Products</h3>
+                        
+                        <!-- Featured Product 1 -->
+                        <div class="featured-product" data-category="textiles" data-artisan="priya-patel" data-price="2500" data-rating="5">
+                            <div class="featured-product-image">
+                                <img src="images/SHAWL.png" alt="Traditional Handwoven Shawl">
+                            </div>
+                            <div class="featured-product-content">
+                                <span class="featured-badge">Best Seller</span>
+                                <h3>Traditional Handwoven Shawl</h3>
+                                <div class="product-artisan">
+                                    <img src="images/SHAWL.png" alt="Priya Patel">
+                                    <span>By Priya Patel</span>
+                                </div>
+                                <p class="product-description">Exquisite handwoven shawl using traditional techniques passed down through generations. Made with natural dyes and premium cotton, featuring intricate patterns unique to our region.</p>
+                                <div class="product-footer">
+                                    <div class="product-price">₹2,500</div>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(42 reviews)</span>
+                                    </div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-cart" onclick="addToCart('featured-shawl')">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                    <button class="btn-wishlist" onclick="toggleWishlist('featured-shawl')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Product 1 -->
+                        <div class="product-card" data-category="pottery" data-artisan="rajesh-sharma" data-price="1200" data-rating="4.5">
+                            <div class="product-badge">New</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Traditional Clay Pot">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Pottery</div>
+                                <h3 class="product-title">Traditional Clay Pot</h3>
+                                <div class="product-artisan">
+                                    <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=50&q=80" alt="Rajesh Sharma">
+                                    <span>By Rajesh Sharma</span>
+                                </div>
+                                <p class="product-description">Handcrafted clay pot using ancient techniques. Perfect for traditional cooking and decorative purposes.</p>
+                                <div class="product-footer">
+                                    <div class="product-price">₹1,200</div>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(28)</span>
+                                    </div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-cart" onclick="addToCart('clay-pot')">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                    <button class="btn-wishlist" onclick="toggleWishlist('clay-pot')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="product-card" data-category="woodwork" data-artisan="sunil-kumar" data-price="3800" data-rating="4">
+                            <div class="product-badge">Popular</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1600004584563-9dab7a443861?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Wooden Sculpture">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Woodwork</div>
+                                <h3 class="product-title">Wooden Sculpture</h3>
+                                <div class="product-artisan">
+                                    <img src="https://images.unsplash.com/photo-1576097449790-54f59cac86a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=50&q=80" alt="Sunil Kumar">
+                                    <span>By Sunil Kumar</span>
+                                </div>
+                                <p class="product-description">Intricately carved wooden sculpture from sustainable teak wood. Depicting traditional motifs and craftsmanship.</p>
+                                <div class="product-footer">
+                                    <div class="product-price">₹3,800</div>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(35)</span>
+                                    </div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-cart" onclick="addToCart('wooden-sculpture')">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                    <button class="btn-wishlist" onclick="toggleWishlist('wooden-sculpture')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="product-card" data-category="jewelry" data-artisan="meena-joshi" data-price="4500" data-rating="5">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Traditional Jewelry">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Jewelry</div>
+                                <h3 class="product-title">Traditional Jewelry Set</h3>
+                                <div class="product-artisan">
+                                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=50&q=80" alt="Meena Joshi">
+                                    <span>By Meena Joshi</span>
+                                </div>
+                                <p class="product-description">Beautiful silver jewelry set with traditional motifs. Handcrafted with precision and attention to detail.</p>
+                                <div class="product-footer">
+                                    <div class="product-price">₹4,500</div>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>(19)</span>
+                                    </div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-cart" onclick="addToCart('jewelry-set')">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                    <button class="btn-wishlist" onclick="toggleWishlist('jewelry-set')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="product-card" data-category="textiles" data-artisan="priya-patel" data-price="5200" data-rating="4.5">
+                            <div class="product-badge">Limited</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Handwoven Rug">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Textiles</div>
+                                <h3 class="product-title">Handwoven Rug</h3>
+                                <div class="product-artisan">
+                                    <img src="https://images.unsplash.com/photo-1594736797933-d0d69c3bc58d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=50&q=80" alt="Priya Patel">
+                                    <span>By Priya Patel</span>
+                                </div>
+                                <p class="product-description">Traditional handwoven rug with geometric patterns. Made from natural fibers using age-old weaving techniques.</p>
+                                <div class="product-footer">
+                                    <div class="product-price">₹5,200</div>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(31)</span>
+                                    </div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-cart" onclick="addToCart('handwoven-rug')">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                    <button class="btn-wishlist" onclick="toggleWishlist('handwoven-rug')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="product-card" data-category="jewelry" data-artisan="sunil-kumar" data-price="2800" data-rating="4">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Brass Decor">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Metalwork</div>
+                                <h3 class="product-title">Brass Decorative Piece</h3>
+                                <div class="product-artisan">
+                                    <img src="https://images.unsplash.com/photo-1576097449790-54f59cac86a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=50&q=80" alt="Sunil Kumar">
+                                    <span>By Sunil Kumar</span>
+                                </div>
+                                <p class="product-description">Elegant brass decorative piece with intricate engravings. Perfect for home decor and traditional settings.</p>
+                                <div class="product-footer">
+                                    <div class="product-price">₹2,800</div>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>(22)</span>
+                                    </div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-cart" onclick="addToCart('brass-decor')">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                    <button class="btn-wishlist" onclick="toggleWishlist('brass-decor')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="product-card" data-category="pottery" data-artisan="rajesh-sharma" data-price="2800" data-rating="4.5">
+                            <div class="product-badge">Sale</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Pottery Set">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Pottery</div>
+                                <h3 class="product-title">Traditional Pottery Set</h3>
+                                <div class="product-artisan">
+                                    <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=50&q=80" alt="Rajesh Sharma">
+                                    <span>By Rajesh Sharma</span>
+                                </div>
+                                <p class="product-description">Complete pottery set for traditional cooking. Includes various sizes for different culinary needs.</p>
+                                <div class="product-footer">
+                                    <div class="product-price">
+                                        <span style="text-decoration: line-through; opacity: 0.6; margin-right: 10px;">₹3,500</span>
+                                        ₹2,800
+                                    </div>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>(47)</span>
+                                    </div>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-cart" onclick="addToCart('pottery-set')">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                    <button class="btn-wishlist" onclick="toggleWishlist('pottery-set')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- No Results Message (Hidden by default) -->
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <h3>No products found</h3>
+                        <p>Try adjusting your filters to find what you're looking for.</p>
+                        <button class="btn-primary" onclick="clearFilters()">
+                            <i class="fas fa-times"></i> Clear All Filters
+                        </button>
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="text-center" id="loadMoreContainer">
+                        <button class="btn-primary" onclick="loadMoreProducts()">
+                            <i class="fas fa-arrow-down"></i> Load More Products
+                        </button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mira-Bhayandar Heritage</h3>
+                    <p>Preserving cultural heritage and empowering local artisans through digital innovation and community support.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Marketplace</a></li>
+                        <li><a href="events.html"><i class="fas fa-chevron-right"></i> Events</a></li>
+                        <li><a href="impact.html"><i class="fas fa-chevron-right"></i> Our Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Get Involved</h4>
+                    <ul>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Join as Artisan</a></li>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Volunteer</a></li>
+                        <li><a href="get-involved.html"><i class="fas fa-chevron-right"></i> Partner With Us</a></li>
+                        <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Mira-Bhayandar Heritage Center<br>Near Bhayandar Station<br>Mira Road, Thane District</p>
+                    <p><i class="fas fa-phone"></i> +91 22 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@mirabhayandarheritage.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mira-Bhayandar Heritage. All rights reserved.</p>
+                <p class="text-muted">
+                    <a href="privacy.html">Privacy Policy</a> | 
+                    <a href="terms.html">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+      // Your Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyA64fz3DnTjWZpoAE0dCa8uhQWqhBs_9Rg",
+        authDomain: "mira-bhayandar-heritage.firebaseapp.com",
+        projectId: "mira-bhayandar-heritage",
+        storageBucket: "mira-bhayandar-heritage.firebasestorage.app",
+        messagingSenderId: "829253189414",
+        appId: "1:829253189414:web:3a05760d538a52d0778be7"
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+    </script>
+
+    <!-- Global Auth System -->
+    <script src="global-auth.js"></script>
+
+    <!-- Auth Manager -->
+    <script src="auth.js"></script>
+
+    <!-- Marketplace JavaScript -->
+    <script>
+        // Product data structure
+        const productsData = [
+            {
+                id: 'clay-pot',
+                category: 'pottery',
+                artisan: 'rajesh-sharma',
+                price: 1200,
+                rating: 4.5,
+                featured: false
+            },
+            {
+                id: 'wooden-sculpture',
+                category: 'woodwork',
+                artisan: 'sunil-kumar',
+                price: 3800,
+                rating: 4,
+                featured: false
+            },
+            {
+                id: 'jewelry-set',
+                category: 'jewelry',
+                artisan: 'meena-joshi',
+                price: 4500,
+                rating: 5,
+                featured: false
+            },
+            {
+                id: 'handwoven-rug',
+                category: 'textiles',
+                artisan: 'priya-patel',
+                price: 5200,
+                rating: 4.5,
+                featured: false
+            },
+            {
+                id: 'brass-decor',
+                category: 'jewelry',
+                artisan: 'sunil-kumar',
+                price: 2800,
+                rating: 4,
+                featured: false
+            },
+            {
+                id: 'pottery-set',
+                category: 'pottery',
+                artisan: 'rajesh-sharma',
+                price: 2800,
+                rating: 4.5,
+                featured: false
+            },
+            {
+                id: 'featured-shawl',
+                category: 'textiles',
+                artisan: 'priya-patel',
+                price: 2500,
+                rating: 5,
+                featured: true
+            }
+        ];
+
+        // Helper function for notifications
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#2ecc71' : type === 'error' ? '#e74c3c' : '#3498db'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-weight: 500;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation' : 'info'}-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Marketplace page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded - checking authentication');
+            
+            // Wait a bit for auth to initialize
+            setTimeout(() => {
+                // Use global auth system
+                if (!globalAuth || !globalAuth.isLoggedIn()) {
+                    console.log('User not logged in, redirecting to login...');
+                    const returnUrl = encodeURIComponent(window.location.href);
+                    window.location.href = `login.html?return=${returnUrl}`;
+                    return;
+                }
+                
+                console.log('User is logged in, initializing page...');
+                
+                // Initialize navigation
+                initNavigation();
+                
+                // Add scroll effect to navbar
+                window.addEventListener('scroll', handleNavbarScroll);
+                
+                // Initialize marketplace functionality
+                initMarketplace();
+                
+            }, 500);
+        });
+
+        function initMarketplace() {
+            // Initialize filter functionality
+            initFilters();
+            
+            // Initialize cart functionality
+            initCart();
+            
+            // Load user-specific data
+            loadUserData();
+        }
+
+        function initNavigation() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        function initFilters() {
+            // Filter functionality would be implemented here
+            const filterOptions = document.querySelectorAll('.filter-option input');
+            filterOptions.forEach(option => {
+                option.addEventListener('change', function() {
+                    filterProducts();
+                });
+            });
+
+            // Price filter
+            const priceInputs = document.querySelectorAll('.price-input');
+            priceInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    filterProducts();
+                });
+            });
+        }
+
+        function initCart() {
+            // Initialize cart count
+            updateCartCount();
+        }
+
+        async function loadUserData() {
+            // Load user-specific data like wishlist, cart, etc.
+            try {
+                const user = globalAuth.getCurrentUser();
+                if (user) {
+                    // Load user's cart
+                    await loadUserCart(user.uid);
+                    // Load user's wishlist
+                    await loadUserWishlist(user.uid);
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+            }
+        }
+
+        async function loadUserCart(userId) {
+            // Load user's cart from Firestore
+            try {
+                const cartSnapshot = await db.collection('carts').doc(userId).collection('items').get();
+                const cartCount = cartSnapshot.size;
+                updateCartUI(cartCount);
+            } catch (error) {
+                console.error('Error loading cart:', error);
+            }
+        }
+
+        async function loadUserWishlist(userId) {
+            // Load user's wishlist from Firestore
+            try {
+                const wishlistSnapshot = await db.collection('wishlists').doc(userId).collection('items').get();
+                updateWishlistUI(wishlistSnapshot);
+            } catch (error) {
+                console.error('Error loading wishlist:', error);
+            }
+        }
+
+        function updateCartUI(cartCount) {
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = cartCount;
+            }
+        }
+
+        function updateWishlistUI(wishlistSnapshot) {
+            // Update wishlist buttons based on user's wishlist
+            const wishlistItems = wishlistSnapshot.docs.map(doc => doc.id);
+            
+            wishlistItems.forEach(itemId => {
+                const wishlistButton = document.querySelector(`[onclick="toggleWishlist('${itemId}')"]`);
+                if (wishlistButton) {
+                    wishlistButton.innerHTML = '<i class="fas fa-heart"></i>';
+                    wishlistButton.style.color = 'var(--coral)';
+                }
+            });
+        }
+
+        function filterProducts() {
+            // Get all filter values
+            const categoryFilters = getSelectedCategories();
+            const artisanFilters = getSelectedArtisans();
+            const ratingFilters = getSelectedRatings();
+            const minPrice = document.getElementById('minPrice').value;
+            const maxPrice = document.getElementById('maxPrice').value;
+            
+            // Get all product cards
+            const productCards = document.querySelectorAll('.product-card, .featured-product');
+            let visibleCount = 0;
+            
+            // Filter each product
+            productCards.forEach(card => {
+                const category = card.dataset.category;
+                const artisan = card.dataset.artisan;
+                const price = parseFloat(card.dataset.price);
+                const rating = parseFloat(card.dataset.rating);
+                
+                // Check if product matches all filters
+                const matchesCategory = categoryFilters.length === 0 || categoryFilters.includes(category);
+                const matchesArtisan = artisanFilters.length === 0 || artisanFilters.includes(artisan);
+                const matchesRating = ratingFilters.length === 0 || ratingFilters.some(minRating => rating >= minRating);
+                const matchesMinPrice = !minPrice || price >= parseFloat(minPrice);
+                const matchesMaxPrice = !maxPrice || price <= parseFloat(maxPrice);
+                
+                // Show or hide product based on filters
+                if (matchesCategory && matchesArtisan && matchesRating && matchesMinPrice && matchesMaxPrice) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Update product count
+            updateProductCount(visibleCount);
+            
+            // Show/hide no results message
+            const noResults = document.getElementById('noResults');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+                loadMoreContainer.style.display = 'none';
+            } else {
+                noResults.style.display = 'none';
+                loadMoreContainer.style.display = 'block';
+            }
+        }
+
+        function getSelectedCategories() {
+            const categories = [];
+            if (document.getElementById('pottery').checked) categories.push('pottery');
+            if (document.getElementById('textiles').checked) categories.push('textiles');
+            if (document.getElementById('woodwork').checked) categories.push('woodwork');
+            if (document.getElementById('jewelry').checked) categories.push('jewelry');
+            if (document.getElementById('paintings').checked) categories.push('paintings');
+            return categories;
+        }
+
+        function getSelectedArtisans() {
+            const artisans = [];
+            if (document.getElementById('priya-patel').checked) artisans.push('priya-patel');
+            if (document.getElementById('sunil-kumar').checked) artisans.push('sunil-kumar');
+            if (document.getElementById('rajesh-sharma').checked) artisans.push('rajesh-sharma');
+            if (document.getElementById('meena-joshi').checked) artisans.push('meena-joshi');
+            return artisans;
+        }
+
+        function getSelectedRatings() {
+            const ratings = [];
+            if (document.getElementById('rating-5').checked) ratings.push(5);
+            if (document.getElementById('rating-4').checked) ratings.push(4);
+            if (document.getElementById('rating-3').checked) ratings.push(3);
+            return ratings;
+        }
+
+        function updateProductCount(count) {
+            const productCountElement = document.getElementById('productCount');
+            if (productCountElement) {
+                productCountElement.textContent = `(${count} products)`;
+            }
+        }
+
+        function clearFilters() {
+            // Reset all checkboxes to checked
+            const filterInputs = document.querySelectorAll('.filter-option input');
+            filterInputs.forEach(input => {
+                input.checked = true;
+            });
+            
+            // Clear price inputs
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            
+            // Apply filters
+            filterProducts();
+        }
+
+        function sortProducts(sortType) {
+            // Product sorting logic would go here
+            console.log('Sorting products by:', sortType);
+            // Implementation would depend on the specific sorting requirements
+        }
+
+        async function addToCart(productId) {
+            const user = globalAuth.getCurrentUser();
+            
+            if (!user) {
+                alert('Please log in to add items to cart.');
+                return;
+            }
+
+            try {
+                // Add product to cart in Firestore
+                await db.collection('carts').doc(user.uid).collection('items').doc(productId).set({
+                    productId: productId,
+                    quantity: 1,
+                    addedAt: new Date()
+                }, { merge: true });
+
+                // Update cart count
+                const cartSnapshot = await db.collection('carts').doc(user.uid).collection('items').get();
+                updateCartUI(cartSnapshot.size);
+                
+                // Show success message
+                showNotification('Product added to cart!', 'success');
+                
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                showNotification('Failed to add product to cart.', 'error');
+            }
+        }
+
+        async function toggleWishlist(productId) {
+            const user = globalAuth.getCurrentUser();
+            
+            if (!user) {
+                alert('Please log in to manage wishlist.');
+                return;
+            }
+
+            const wishlistButton = document.querySelector(`[onclick="toggleWishlist('${productId}')"]`);
+            
+            try {
+                const wishlistRef = db.collection('wishlists').doc(user.uid).collection('items').doc(productId);
+                const wishlistDoc = await wishlistRef.get();
+                
+                if (wishlistDoc.exists) {
+                    // Remove from wishlist
+                    await wishlistRef.delete();
+                    wishlistButton.innerHTML = '<i class="far fa-heart"></i>';
+                    wishlistButton.style.color = '';
+                    showNotification('Removed from wishlist', 'info');
+                } else {
+                    // Add to wishlist
+                    await wishlistRef.set({
+                        productId: productId,
+                        addedAt: new Date()
+                    });
+                    wishlistButton.innerHTML = '<i class="fas fa-heart"></i>';
+                    wishlistButton.style.color = 'var(--coral)';
+                    showNotification('Added to wishlist', 'success');
+                }
+            } catch (error) {
+                console.error('Error toggling wishlist:', error);
+                showNotification('Failed to update wishlist.', 'error');
+            }
+        }
+
+        function updateCartCount() {
+            const user = globalAuth.getCurrentUser();
+            if (user) {
+                loadUserCart(user.uid);
+            }
+        }
+
+        function loadMoreProducts() {
+            // Load more products logic would go here
+            console.log('Loading more products...');
+            showNotification('Loading more products...', 'info');
+        }
+
+        function scrollToProducts() {
+            document.querySelector('.marketplace-section').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Enhanced product interaction functions
+        function viewProductDetails(productId) {
+            // Navigate to product details page
+            window.location.href = `product-details.html?id=${productId}`;
+        }
+
+        function shareProduct(productId, productName) {
+            if (navigator.share) {
+                navigator.share({
+                    title: productName,
+                    text: `Check out this beautiful handcrafted product from Mira-Bhayandar Heritage!`,
+                    url: `${window.location.origin}/product-details.html?id=${productId}`
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const shareUrl = `${window.location.origin}/product-details.html?id=${productId}`;
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    showNotification('Product link copied to clipboard!', 'success');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
